@@ -1,5 +1,5 @@
 ---
-import { nav, site } from '../data/site';
+import { archives, nav, site } from '../data/site';
 import { href } from '../lib/url';
 
 const year = new Date().getFullYear();
@@ -37,6 +37,17 @@ const year = new Date().getFullYear();
           ))}
         </ul>
       </nav>
+
+      <div class="footer-col">
+        <p class="footer-heading mono">Archive</p>
+        <ul class="footer-links">
+          {archives.map((archive) => (
+            <li>
+              <a href={archive.href} rel="noreferrer">{archive.label} ↗</a>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <div class="footer-col">
         <p class="footer-heading mono">Contact</p>
