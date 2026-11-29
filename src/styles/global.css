@@ -1051,7 +1051,7 @@ time {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.6fr 0.8fr 0.95fr;
+  grid-template-columns: 1.4fr 0.7fr 0.8fr 0.95fr;
   gap: var(--gutter);
   padding-bottom: clamp(2rem, 3vw, 3rem);
   border-bottom: 1px solid var(--line);
