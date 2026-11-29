@@ -1089,6 +1089,10 @@ time {
   text-underline-offset: 3px;
 }
 
+.archive-link {
+  font-variant-numeric: tabular-nums;
+}
+
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;

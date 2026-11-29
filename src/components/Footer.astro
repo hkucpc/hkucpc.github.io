@@ -43,7 +43,7 @@ const year = new Date().getFullYear();
         <ul class="footer-links">
           {archives.map((archive) => (
             <li>
-              <a href={archive.href} rel="noreferrer">{archive.label} ↗</a>
+              <a class="archive-link" href={archive.href} rel="noreferrer">{archive.label} ↗</a>
             </li>
           ))}
         </ul>
