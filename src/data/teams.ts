@@ -18,7 +18,9 @@ export const teamSeasons: Team[] = [
       "qixuan-li",
       "mingfei-xia",
     ],
-    honors: [],
+    honors: [
+      "Silver Medal in 51st ICPC Asia Shanghai Regional Contest",
+    ],
   },
   {
     id: "2026-hot-kpop-union-b",
