@@ -26,6 +26,15 @@ export interface Achievement {
 export const achievements: Achievement[] = [
   {
     year: 2026,
+    date: "2026-12-06",
+    contest: "51st ICPC Asia Shanghai Regional",
+    teamId: "2026-hot-kpop-union-a",
+    award: 'Silver',
+    rank: '42nd',
+    category: 'Regional',
+  },
+  {
+    year: 2026,
     date: "2026-11-15",
     contest: "12th CCPC Jingzhou",
     teamId: "2026-beginner-sophomore-team-0",
@@ -1143,6 +1152,6 @@ export const worldFinals = achievements.filter(
 
 export const achievementStats = [
   { value: '10', label: 'ICPC World Finals appearances', note: '2001 — 2025' },
-  { value: '71', label: 'ICPC & CCPC medals', note: '2001 — 2026' },
+  { value: '72', label: 'ICPC & CCPC medals', note: '2001 — 2026' },
   { value: '37', label: 'Seasons on record', note: 'Since 1990' },
 ];
