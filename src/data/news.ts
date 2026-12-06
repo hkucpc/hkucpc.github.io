@@ -24,15 +24,15 @@ export const posts: Post[] = [
   {
     slug: 'shanghai-regional-2026',
     host: 'Shanghai University',
-    title: 'Hot Kpop Union A takes silver in Shanghai',
+    title: 'Hot Kpop Union takes silver in Shanghai',
     date: '2026-12-06',
     displayDate: '6 Dec 2026',
     tags: ['Competition', 'Regional'],
     excerpt:
-      'Hot Kpop Union A finishes 42nd for silver at the 51st ICPC Asia Shanghai Regional.',
+      'Hot Kpop Union finishes 42nd for silver at the 51st ICPC Asia Shanghai Regional.',
     body: [
       'HKU closed its 2026 regional season with a silver medal at the 51st ICPC Asia Shanghai Regional on 5–6 December. The contest was hosted by Shanghai University.',
-      '[Hot Kpop Union A](/people/2026-hot-kpop-union-a/) finished 42nd for silver.',
+      '[Hot Kpop Union](/people/2026-hot-kpop-union-a/) finished 42nd for silver.',
       'The result follows a season of medals across Xi’an, Chengdu, Nanjing and Jingzhou.',
     ],
   },
