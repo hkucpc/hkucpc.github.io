@@ -31,7 +31,7 @@ export const posts: Post[] = [
     excerpt:
       'Hot Kpop Union finishes 42nd for silver at the 51st ICPC Asia Shanghai Regional.',
     body: [
-      'HKU closed its 2026 regional season with a silver medal at the 51st ICPC Asia Shanghai Regional on 5–6 December. The contest was hosted by Shanghai University.',
+      'HKU added a silver medal at the 51st ICPC Asia Shanghai Regional on 5–6 December. The contest was hosted by Shanghai University.',
       '[Hot Kpop Union](/people/2026-hot-kpop-union-a/) finished 42nd for silver.',
       'The result follows a season of medals across Xi’an, Chengdu, Nanjing and Jingzhou.',
     ],
