@@ -22,6 +22,21 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: 'nanchang-regional-2026',
+    host: 'Jiangxi Normal University',
+    title: 'sysmss_hku takes bronze in Nanchang',
+    date: '2026-12-20',
+    displayDate: '20 Dec 2026',
+    tags: ['Competition', 'Regional'],
+    excerpt:
+      'sysmss_hku finishes 133rd for bronze at the 51st ICPC Asia Nanchang Regional.',
+    body: [
+      'HKU added a bronze medal at the 51st ICPC Asia Nanchang Regional on 19–20 December. The contest was hosted by Jiangxi Normal University.',
+      '[sysmss_hku](/people/2026-sysmss-hku/) finished 133rd for bronze.',
+      'The result adds to a season of medals across Xi’an, Chengdu, Nanjing, Jingzhou and Shanghai.',
+    ],
+  },
+  {
     slug: 'shanghai-regional-2026',
     host: 'Shanghai University',
     title: 'Hot Kpop Union takes silver in Shanghai',
