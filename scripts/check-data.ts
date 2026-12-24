@@ -51,6 +51,12 @@ for (const team of teamSeasons) {
   if (!yearPattern.test(team.season)) {
     fail(`Team ${team.id}: invalid season "${team.season}"`);
   }
+  if (team.alternateLang && !team.alternate) {
+    fail(`Team ${team.id}: alternateLang set without alternate`);
+  }
+  if (team.alternateLang && team.alternateLang !== 'zh-Hans' && team.alternateLang !== 'zh-Hant') {
+    fail(`Team ${team.id}: invalid alternateLang "${team.alternateLang}"`);
+  }
 
   const roster = new Set<string>();
   for (const slug of team.members) {
