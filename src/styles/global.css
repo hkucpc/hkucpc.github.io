@@ -7,8 +7,8 @@
 
 @font-face {
   font-family: 'Geist Serif';
-  src: url('/fonts/GeistSerifVF.woff2') format('woff2');
-  font-weight: 100 900;
+  src: url('../assets/fonts/GeistSerifVF.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -94,18 +94,18 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 550;
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  font-synthesis: none;
 }
 
-h1,
-h2,
-h3,
 h4,
 h5,
 h6 {
   font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 ul,
@@ -222,7 +222,8 @@ time {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.85rem 1.05rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.05rem;
   border: 1px solid var(--ink);
   background: var(--ink);
   color: var(--paper);
@@ -552,17 +553,20 @@ time {
 
 .hero-title {
   margin: clamp(1.8rem, 4vw, 3.3rem) 0 clamp(2.2rem, 5vw, 4.2rem);
-  font-size: clamp(3.05rem, 12.2vw, 11.4rem);
-  font-weight: 600;
-  line-height: 0.82;
-  letter-spacing: -0.068em;
+  font-size: clamp(2.75rem, 9.2vw, 8.5rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
   font-variation-settings: var(--font-geist-serif-heart);
 }
 
 .hero-title .line {
   display: block;
-  white-space: nowrap;
   animation: rise-in 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-title .line:first-child {
+  white-space: nowrap;
 }
 
 .hero-title .line:nth-child(2) {
@@ -573,12 +577,8 @@ time {
   animation-delay: 0.12s;
 }
 
-.hero-title .line--indent {
-  padding-left: clamp(0rem, 7vw, 7rem);
-}
-
-.hero-title .line--end {
-  text-align: right;
+.hero-title .hero-handle {
+  white-space: nowrap;
 }
 
 .hero-title .dot,
@@ -717,9 +717,9 @@ time {
 
 .section-title {
   font-size: clamp(2.1rem, 4vw, 3.75rem);
-  font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.055em;
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
 }
 
 .section-description {
@@ -732,7 +732,11 @@ time {
 
 .section-link {
   align-self: end;
-  padding-bottom: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding-bottom: 0.1rem;
   border-bottom: 1px solid var(--ink);
   font-size: 0.75rem;
   font-weight: 500;
@@ -839,7 +843,27 @@ time {
     color 0.2s ease;
 }
 
-.news-card:hover .news-arrow {
+.news-card:hover .news-title a,
+.news-card:focus-within .news-title a {
+  color: var(--green);
+}
+
+.news-card:hover .news-arrow,
+.news-card:focus-within .news-arrow {
+  transform: translate(3px, -3px);
+  color: var(--green);
+}
+
+.news-card:focus-within {
+  border-top-color: var(--green);
+}
+
+.news-row:hover .news-row-title a,
+.news-row:focus-within .news-row-title a {
+  color: var(--green);
+}
+
+.news-row:focus-within .news-row-arrow {
   transform: translate(3px, -3px);
   color: var(--green);
 }
@@ -848,20 +872,40 @@ time {
 
 .results {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1.3fr) minmax(12rem, 1fr) auto;
+  width: 100%;
+  grid-template-columns: 6.5rem minmax(0, 1.6fr) minmax(11rem, 1fr) auto;
   column-gap: 1rem;
   row-gap: 0;
+  border-collapse: collapse;
   border-top: 1px solid var(--ink);
+}
+
+.results thead,
+.results tbody {
+  display: contents;
+}
+
+.results th,
+.results td {
+  padding: 0;
+  font-weight: inherit;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.results th.result-award,
+.results td.result-award {
+  text-align: right;
 }
 
 .result-row {
   display: grid;
   grid-column: 1 / -1;
-  grid-template-columns: 6.5rem minmax(0, 1.3fr) minmax(12rem, 1fr) auto;
+  grid-template-columns: 6.5rem minmax(0, 1.6fr) minmax(11rem, 1fr) auto;
   grid-template-columns: subgrid;
   row-gap: 0;
   align-items: center;
-  padding: 0.85rem 0;
+  padding: 0.8rem 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -911,6 +955,10 @@ time {
 }
 
 .result-team a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  margin-block: -0.25rem;
   color: var(--ink-soft);
   border-bottom: 1px solid var(--line-strong);
   text-underline-offset: 0.2em;
@@ -924,6 +972,14 @@ time {
   color: var(--green);
 }
 
+.result-award {
+  text-align: right;
+}
+
+.result-award .award-result {
+  justify-content: flex-end;
+}
+
 .result-note {
   display: block;
   margin-top: 0.18rem;
@@ -933,7 +989,8 @@ time {
 }
 
 .results-empty {
-  padding: 2rem 0;
+  margin: 0;
+  padding: 1.5rem 0;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--muted);
@@ -958,9 +1015,9 @@ time {
 .split-title {
   margin: 0.75rem 0 1.4rem;
   font-size: clamp(2.6rem, 5vw, 5rem);
-  font-weight: 550;
-  line-height: 0.9;
-  letter-spacing: -0.06em;
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
 }
 
 .split-copy {
@@ -1020,7 +1077,8 @@ time {
 .pillar-card h3 {
   margin-bottom: 0.7rem;
   font-size: clamp(1.5rem, 2.5vw, 2.2rem);
-  letter-spacing: -0.045em;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
 
 .pillar-card p {
@@ -1048,9 +1106,13 @@ time {
 .join-title {
   max-width: 13ch;
   font-size: clamp(2.8rem, 7vw, 6.7rem);
-  font-weight: 550;
-  line-height: 0.87;
-  letter-spacing: -0.065em;
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+.join :focus-visible {
+  outline-color: var(--paper);
 }
 
 .join-side {
@@ -1098,12 +1160,15 @@ time {
 }
 
 .footer-links li {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.15rem;
   font-size: 0.875rem;
   line-height: 1.45;
 }
 
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
   transition: color 0.15s ease;
 }
 
@@ -1169,9 +1234,9 @@ time {
   grid-column: 1 / span 8;
   max-width: 12ch;
   font-size: clamp(2.9rem, 7vw, 6.9rem);
-  font-weight: 550;
-  line-height: 0.86;
-  letter-spacing: -0.065em;
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
 }
 
 .page-intro {
@@ -1381,9 +1446,9 @@ time {
 
 .season-title {
   font-size: clamp(2.4rem, 5vw, 4.5rem);
-  font-weight: 550;
-  line-height: 0.85;
-  letter-spacing: -0.06em;
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
 }
 
 .season-meta {
@@ -1411,9 +1476,9 @@ time {
 .team-name {
   margin-bottom: 0.55rem;
   font-size: clamp(1.25rem, 2.2vw, 2rem);
-  font-weight: 550;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
 .team-name a {
@@ -1684,9 +1749,9 @@ time {
 .member-title {
   margin-bottom: 1rem;
   font-size: clamp(2.8rem, 7.5vw, 7.2rem);
-  font-weight: 550;
-  line-height: 0.86;
-  letter-spacing: -0.07em;
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
 }
 
 .member-dek {
@@ -1761,8 +1826,9 @@ time {
 
 .member-season-head h2 {
   font-size: clamp(1.6rem, 2.6vw, 2.3rem);
-  font-weight: 550;
-  letter-spacing: -0.045em;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
 }
 
 .member-season-head h2 a {
@@ -2044,9 +2110,9 @@ time {
 
 .year-title {
   font-size: clamp(3rem, 6vw, 5.5rem);
-  font-weight: 550;
-  line-height: 0.85;
-  letter-spacing: -0.06em;
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2424,9 +2490,9 @@ time {
 .featured-title {
   max-width: 18ch;
   font-size: clamp(2.1rem, 4.5vw, 4.4rem);
-  font-weight: 550;
-  line-height: 0.95;
-  letter-spacing: -0.055em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
 .featured-title a {
@@ -2581,9 +2647,9 @@ time {
   max-width: 20ch;
   margin-bottom: 1.15rem;
   font-size: clamp(2.2rem, 5.5vw, 5.2rem);
-  font-weight: 550;
-  line-height: 0.95;
-  letter-spacing: -0.06em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
 .article-dek {
@@ -2641,7 +2707,8 @@ time {
 .prose h2 {
   margin: 2.2em 0 0.65em;
   font-size: clamp(1.4rem, 2vw, 1.85rem);
-  letter-spacing: -0.04em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 .prose a {
@@ -2711,9 +2778,9 @@ time {
 .not-found-title {
   margin: 0.5rem 0 1.5rem;
   font-size: clamp(4rem, 14vw, 13rem);
-  font-weight: 600;
-  line-height: 0.8;
-  letter-spacing: -0.07em;
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
 }
 
 .not-found-copy {
@@ -2752,6 +2819,19 @@ time {
 /* Responsive ------------------------------------------------------------- */
 
 @media (max-width: 1200px) {
+  .section-head {
+    align-items: start;
+  }
+
+  .section-index {
+    padding-top: 0.45rem;
+    padding-bottom: 0;
+  }
+
+  .section-head > .section-link {
+    align-self: start;
+  }
+
   .section-heading {
     flex-direction: column;
     align-items: flex-start;
@@ -3005,10 +3085,17 @@ time {
 
   .section-head {
     grid-template-columns: 2.5rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .section-head .section-index {
+    padding-top: 0.35rem;
+    padding-bottom: 0;
   }
 
   .section-head > .section-link {
     grid-column: 2;
+    align-self: start;
     justify-self: start;
     margin-top: 0.4rem;
   }
@@ -3031,12 +3118,12 @@ time {
   }
 
   .results {
-    grid-template-columns: 6.25rem minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    grid-template-columns: 6.25rem minmax(0, 1.3fr) minmax(0, 1fr) auto;
     column-gap: 0.75rem;
   }
 
   .result-row {
-    grid-template-columns: 6.25rem minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    grid-template-columns: 6.25rem minmax(0, 1.3fr) minmax(0, 1fr) auto;
     grid-template-columns: subgrid;
   }
 
@@ -3100,10 +3187,6 @@ time {
     margin-block: 1.6rem 2.2rem;
   }
 
-  .hero-title .line--indent {
-    padding-left: 0;
-  }
-
   .hero-aside {
     grid-template-columns: 1fr;
     gap: 1rem;
@@ -3156,6 +3239,7 @@ time {
   }
 
   .section-index {
+    padding-top: 0;
     padding-bottom: 0;
   }
 
@@ -3213,11 +3297,27 @@ time {
     font-size: 0.875rem;
   }
 
-  .result-row > span:last-child {
+  .result-award {
     grid-column: 2;
     grid-row: 1;
     align-self: center;
     justify-self: end;
+  }
+
+  .results .result-row--grouped .result-year,
+  .results .result-row--grouped .result-contest {
+    display: none;
+  }
+
+  .results .result-row--grouped .result-team {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .results .result-row--grouped .result-award {
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .result-category {
@@ -3411,9 +3511,9 @@ time {
 
 .overview-title {
   font-size: clamp(2rem, 4vw, 3.4rem);
-  font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.055em;
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
 }
 
 .overview-count {
@@ -3429,7 +3529,7 @@ time {
 }
 
 .results--no-year {
-  grid-template-columns: minmax(0, 1.3fr) minmax(12rem, 1fr) auto;
+  grid-template-columns: minmax(0, 1.4fr) minmax(11rem, 1fr) auto;
 }
 
 @media (max-width: 860px) {
@@ -3453,9 +3553,10 @@ time {
     grid-row: 2;
   }
 
-  .results--no-year .result-row > span:last-child {
+  .results--no-year .result-award {
     grid-column: 2;
     grid-row: 1 / span 2;
+    align-self: center;
   }
 }
 
