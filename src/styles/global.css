@@ -847,15 +847,21 @@ time {
 /* Results table ---------------------------------------------------------- */
 
 .results {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1.3fr) minmax(12rem, 1fr) auto;
+  column-gap: 1rem;
+  row-gap: 0;
   border-top: 1px solid var(--ink);
 }
 
 .result-row {
   display: grid;
+  grid-column: 1 / -1;
   grid-template-columns: 6.5rem minmax(0, 1.3fr) minmax(12rem, 1fr) auto;
-  gap: 1rem;
-  align-items: baseline;
-  padding: 0.95rem 0;
+  grid-template-columns: subgrid;
+  row-gap: 0;
+  align-items: center;
+  padding: 0.85rem 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -3017,9 +3023,14 @@ time {
     padding-bottom: 2rem;
   }
 
+  .results {
+    grid-template-columns: 6.25rem minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+  }
+
   .result-row {
     grid-template-columns: 6.25rem minmax(0, 1.2fr) minmax(0, 1fr) auto;
-    gap: 0.75rem;
+    grid-template-columns: subgrid;
   }
 
   .timeline-item {
@@ -3159,9 +3170,15 @@ time {
     padding-bottom: 1.5rem;
   }
 
+  .results {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+  }
+
   .result-row {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.3rem 0.75rem;
+    grid-template-columns: subgrid;
+    row-gap: 0.3rem;
     padding: 0.95rem 0;
     align-items: center;
   }
@@ -3404,18 +3421,18 @@ time {
   display: inline;
 }
 
-.results--no-year .result-row {
+.results--no-year {
   grid-template-columns: minmax(0, 1.3fr) minmax(12rem, 1fr) auto;
 }
 
 @media (max-width: 860px) {
-  .results--no-year .result-row {
+  .results--no-year {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
   }
 }
 
 @media (max-width: 640px) {
-  .results--no-year .result-row {
+  .results--no-year {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
