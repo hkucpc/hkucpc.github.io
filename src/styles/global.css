@@ -562,8 +562,11 @@ time {
 
 .hero-title .line {
   display: block;
-  white-space: nowrap;
   animation: rise-in 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-title .line:first-child {
+  white-space: nowrap;
 }
 
 .hero-title .line:nth-child(2) {
@@ -574,12 +577,8 @@ time {
   animation-delay: 0.12s;
 }
 
-.hero-title .line--indent {
-  padding-left: clamp(0rem, 7vw, 7rem);
-}
-
-.hero-title .line--end {
-  text-align: right;
+.hero-title .hero-handle {
+  white-space: nowrap;
 }
 
 .hero-title .dot,
@@ -3186,10 +3185,6 @@ time {
 
   .hero-title {
     margin-block: 1.6rem 2.2rem;
-  }
-
-  .hero-title .line--indent {
-    padding-left: 0;
   }
 
   .hero-aside {
