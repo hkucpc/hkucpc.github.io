@@ -2954,6 +2954,13 @@ time {
     --header-h: 68px;
   }
 
+  /* Keep fixed .site-nav positioned against the viewport, not a filtered header. */
+  .site-header {
+    background: var(--paper);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
   .nav-toggle {
     display: flex;
   }
