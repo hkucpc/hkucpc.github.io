@@ -69,7 +69,11 @@ const isActive = (target: string) =>
     const focusablesInHeader = () =>
       Array.from(
         header.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
-      ).filter((el) => el.getClientRects().length > 0);
+      ).filter(
+        (el) =>
+          el.getClientRects().length > 0 &&
+          getComputedStyle(el).visibility !== 'hidden',
+      );
 
     const setOpen = (open: boolean, { returnFocus = false } = {}) => {
       nav.dataset.open = String(open);
