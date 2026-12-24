@@ -29,6 +29,9 @@
   --silver: #dcdcd5;
   --bronze: #e7cbb5;
   --bronze-ink: #5e3419;
+  --bronze-border: #c49672;
+  --header-bg: rgba(242, 241, 235, 0.94);
+  --text-on-dark-muted: #b8b7ad;
 
   --font-sans: 'Geist Variable', 'Geist', Helvetica, Arial, sans-serif;
   --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular',
@@ -187,7 +190,7 @@ time {
 }
 
 .kicker--light {
-  color: #a3a299;
+  color: var(--text-on-dark-muted);
 }
 
 .skip-link {
@@ -240,15 +243,22 @@ time {
 }
 
 .btn span {
+  display: inline-block;
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 0.8;
+  transition: transform 0.2s ease;
 }
 
 .btn:hover {
   background: var(--green);
   border-color: var(--green);
   color: var(--paper);
+}
+
+.btn:hover span,
+.btn:focus-visible span {
+  transform: translateX(3px);
 }
 
 .btn--ghost {
@@ -342,7 +352,7 @@ time {
 
 .award--bronze {
   background: var(--bronze);
-  border-color: #c49672;
+  border-color: var(--bronze-border);
   color: var(--bronze-ink);
 }
 
@@ -386,7 +396,7 @@ time {
   z-index: 100;
   border-top: 3px solid var(--green);
   border-bottom: 1px solid var(--ink);
-  background: rgba(242, 241, 235, 0.94);
+  background: var(--header-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -562,7 +572,7 @@ time {
 
 .hero-title .line {
   display: block;
-  animation: rise-in 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .hero-title .line:first-child {
@@ -570,11 +580,7 @@ time {
 }
 
 .hero-title .line:nth-child(2) {
-  animation-delay: 0.06s;
-}
-
-.hero-title .line:nth-child(3) {
-  animation-delay: 0.12s;
+  animation-delay: 0.04s;
 }
 
 .hero-title .hero-handle {
@@ -1124,7 +1130,7 @@ time {
   margin-bottom: 1.5rem;
   font-size: 0.92rem;
   line-height: 1.5;
-  color: #b8b7ad;
+  color: var(--text-on-dark-muted);
 }
 
 /* Footer ----------------------------------------------------------------- */
@@ -2092,7 +2098,7 @@ time {
 }
 
 .year-tab.active .year-tab-count {
-  color: #b8b7ad;
+  color: var(--text-on-dark-muted);
 }
 
 .year-panel {
@@ -2794,7 +2800,7 @@ time {
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(0.35em);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -2812,7 +2818,9 @@ time {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
 
@@ -3047,22 +3055,32 @@ time {
 
   .site-nav {
     position: fixed;
-    inset: var(--header-h) 0 0;
-    display: none;
+    inset: var(--header-h) 0 -1rem;
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     max-height: none;
-    padding: 1rem var(--gutter) 2rem;
+    padding: 1rem var(--gutter) calc(2rem + 1rem);
     overflow-y: auto;
     overscroll-behavior: contain;
-    transform: translateZ(0);
     border-bottom: 1px solid var(--ink);
     background: var(--paper);
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, -8px, 0);
+    transition:
+      transform 0.2s ease,
+      visibility 0s linear 0.2s;
   }
 
   .site-nav[data-open='true'] {
-    display: flex;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform 0.2s ease,
+      visibility 0s linear 0s;
   }
 
   .nav-link {
