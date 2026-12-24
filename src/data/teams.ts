@@ -3,6 +3,7 @@ export interface Team {
   season: string;
   name: string;
   alternate?: string;
+  alternateLang?: 'zh-Hans' | 'zh-Hant';
   members: string[];
   honors: string[];
 }
@@ -13,6 +14,7 @@ export const teamSeasons: Team[] = [
     season: "2026",
     name: "Hot Kpop Union",
     alternate: "热门流行音乐联盟",
+    alternateLang: "zh-Hans",
     members: [
       "yuchen-wu",
       "qixuan-li",
@@ -40,6 +42,7 @@ export const teamSeasons: Team[] = [
     season: "2026",
     name: "Team name ddl today",
     alternate: "今天必须取个队名",
+    alternateLang: "zh-Hans",
     members: [
       "mingtian-yang",
       "haoyuan-wu",
@@ -93,6 +96,7 @@ export const teamSeasons: Team[] = [
     season: "2026",
     name: "Beginner Sophomore Team 0",
     alternate: "一基础新生 0 队",
+    alternateLang: "zh-Hans",
     members: [
       "jingyu-luo",
       "chengyu-huang",
@@ -107,6 +111,7 @@ export const teamSeasons: Team[] = [
     season: "2026",
     name: "A wine still dominates the tomb",
     alternate: "一酒依旧霸夷陵",
+    alternateLang: "zh-Hans",
     members: [
       "jingyu-luo",
       "yuchen-zhang",
@@ -122,6 +127,7 @@ export const teamSeasons: Team[] = [
     season: "2026",
     name: "sysmss_hku",
     alternate: "纪中坑u分部",
+    alternateLang: "zh-Hans",
     members: [
       "kin-hang-he",
       "yun-lung-he",
@@ -137,6 +143,7 @@ export const teamSeasons: Team[] = [
     season: "2026",
     name: "no bronze no home",
     alternate: "加一蚊即送三個HKU學位",
+    alternateLang: "zh-Hant",
     members: [
       "emmanuel-elisha-tong",
       "pok-man-lau",
@@ -160,6 +167,7 @@ export const teamSeasons: Team[] = [
     season: "2026",
     name: "untitled(3)",
     alternate: "自定义名称3",
+    alternateLang: "zh-Hans",
     members: [
       "yi-shing-zhuo",
       "tianze-nie",
@@ -183,6 +191,7 @@ export const teamSeasons: Team[] = [
     season: "2025",
     name: "Hot Kpop Union",
     alternate: "热门流行音乐联盟",
+    alternateLang: "zh-Hans",
     members: [
       "mingfei-xia",
       "yuchen-wu",
@@ -198,6 +207,7 @@ export const teamSeasons: Team[] = [
     season: "2025",
     name: "Team name ddl today",
     alternate: "今天必须取个队名",
+    alternateLang: "zh-Hans",
     members: [
       "mingtian-yang",
       "jian-luo",
@@ -214,6 +224,7 @@ export const teamSeasons: Team[] = [
     season: "2025",
     name: "Waiguoren",
     alternate: "外国人",
+    alternateLang: "zh-Hans",
     members: [
       "christivan-komah",
       "owen-sidarta",
@@ -240,6 +251,7 @@ export const teamSeasons: Team[] = [
     season: "2024",
     name: "Hot Kpop Union",
     alternate: "热门流行音乐联盟",
+    alternateLang: "zh-Hans",
     members: [
       "qiyue-xu",
       "yuchen-wu",
@@ -258,6 +270,7 @@ export const teamSeasons: Team[] = [
     season: "2024",
     name: "Team name ddl today",
     alternate: "今天必须取个队名",
+    alternateLang: "zh-Hans",
     members: [
       "mingtian-yang",
       "haoyuan-wu",
@@ -273,6 +286,7 @@ export const teamSeasons: Team[] = [
     season: "2024",
     name: "Gojo Teacher",
     alternate: "五条牢师",
+    alternateLang: "zh-Hans",
     members: [
       "jingyu-luo",
       "yufei-li",
@@ -302,6 +316,7 @@ export const teamSeasons: Team[] = [
     season: "2023",
     name: "huawei 15 pro max",
     alternate: "遥遥领先",
+    alternateLang: "zh-Hans",
     members: [
       "che-liu",
       "anzhe-wang",
@@ -318,6 +333,7 @@ export const teamSeasons: Team[] = [
     season: "2023",
     name: "Better rua turtle",
     alternate: "不如摸萨卡班甲鱼",
+    alternateLang: "zh-Hans",
     members: [
       "haoyuan-wu",
       "jiannan-wang",
@@ -334,6 +350,7 @@ export const teamSeasons: Team[] = [
     season: "2023",
     name: "404 Not Found",
     alternate: "什么神什么启动",
+    alternateLang: "zh-Hans",
     members: [
       "ching-wai-justin-yim",
       "yufei-li",
@@ -348,7 +365,8 @@ export const teamSeasons: Team[] = [
     id: "2023-cant-enter-hw-312",
     season: "2023",
     name: "Cant enter HW 312",
-    alternate: "開门呀呀呀",
+    alternate: "開門呀呀呀",
+    alternateLang: "zh-Hant",
     members: [
       "xinzhuang-xiong",
       "tsz-ching-chan",
@@ -363,6 +381,7 @@ export const teamSeasons: Team[] = [
     season: "2022",
     name: "I am not in danger. I am the danger.",
     alternate: "我不是密接，我是阳性",
+    alternateLang: "zh-Hans",
     members: [
       "che-liu",
       "anzhe-wang",
@@ -380,6 +399,7 @@ export const teamSeasons: Team[] = [
     season: "2022",
     name: "put yo d away waltuh",
     alternate: "牛牛拿开，老白",
+    alternateLang: "zh-Hans",
     members: [
       "maodian-huang",
       "junkai-song",
@@ -395,6 +415,7 @@ export const teamSeasons: Team[] = [
     season: "2022",
     name: "team name ddl today again (Who didn't take the third dose)",
     alternate: "今天必须再取个队名 (是谁没打第三针)",
+    alternateLang: "zh-Hans",
     members: [
       "mingtian-yang",
       "xiaobang-hu",
@@ -448,6 +469,7 @@ export const teamSeasons: Team[] = [
     season: "2021",
     name: "Team name ddl today",
     alternate: "今天必须取个队名",
+    alternateLang: "zh-Hans",
     members: [
       "zhiheng-lyu",
       "baicheng-liu",
@@ -462,6 +484,7 @@ export const teamSeasons: Team[] = [
     season: "2021",
     name: "Gan Ronaldo",
     alternate: "穷哥们琪琪",
+    alternateLang: "zh-Hans",
     members: [
       "anzhe-wang",
       "junkai-song",
@@ -476,6 +499,7 @@ export const teamSeasons: Team[] = [
     season: "2021",
     name: "Your OI foundation is stronger than mine!",
     alternate: "你的OI基础比我扎实！",
+    alternateLang: "zh-Hans",
     members: [
       "zhenwei-hu",
       "hiu-hei-chan",
@@ -501,6 +525,7 @@ export const teamSeasons: Team[] = [
     season: "2020",
     name: "Will Cyber college students fantasize about Cloud Classroom?",
     alternate: "赛博大学人会梦到空中云课堂么？",
+    alternateLang: "zh-Hans",
     members: [
       "zhiheng-lyu",
       "jiahe-jiang",
@@ -517,6 +542,7 @@ export const teamSeasons: Team[] = [
     season: "2020",
     name: "Pandite Ostia",
     alternate: "潘滴特 奧斯蹄亞",
+    alternateLang: "zh-Hant",
     members: [
       "ho-ning-leung",
       "yuanyue-yao",
@@ -532,6 +558,7 @@ export const teamSeasons: Team[] = [
     season: "2020",
     name: "Hunyuan Xingyi Taiji Gate",
     alternate: "浑元形意太极门",
+    alternateLang: "zh-Hans",
     members: [
       "junkai-song",
       "anzhe-wang",

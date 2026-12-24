@@ -46,7 +46,11 @@ const honors = team.honors.map((text) => ({
 
         <div class="member-heading">
           <h1 class="member-title">{team.name}</h1>
-          {team.alternate && <p class="team-page-alternate">{team.alternate}</p>}
+          {team.alternate && (
+            <p class="team-page-alternate" lang={team.alternateLang}>
+              {team.alternate}
+            </p>
+          )}
         </div>
       </div>
     </div>
