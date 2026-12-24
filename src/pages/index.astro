@@ -12,6 +12,10 @@ import { href } from '../lib/url';
 
 const latest = posts.slice(0, 3);
 
+// Restrict highlights to the last five seasons (currentSeason - 4 through currentSeason).
+const recentStartYear = site.currentSeason - 4;
+const recentAchievements = achievements.filter((row) => row.year >= recentStartYear);
+
 const rankValue = (row: Achievement) => {
   const value = Number.parseInt(row.rank, 10);
   return Number.isNaN(value) ? Number.POSITIVE_INFINITY : value;
@@ -25,28 +29,17 @@ const add = (row?: Achievement) => {
   if (row) selected.add(row);
 };
 
-// Founding era: best-ranked result from before 2000, breaking ties by earliest date.
-const pre2000 = achievements
-  .filter((row) => row.year < 2000)
-  .sort((a, b) => rankValue(a) - rankValue(b) || dateValue(a).localeCompare(dateValue(b)));
-add(pre2000[0]);
-
-// Two best World Finals finishes.
-const worldFinals = achievements
+// Best recent World Finals finishes.
+const worldFinals = recentAchievements
   .filter((row) => row.category === 'World Finals')
   .sort(byBestRank);
 worldFinals.slice(0, 2).forEach(add);
 
-// Signature honours: best Championship plus the strongest Finals Gold.
-add(achievements.filter((row) => row.award === 'Champion').sort(byBestRank)[0]);
-add(
-  achievements
-    .filter((row) => row.award === 'Gold' && /Final/i.test(row.contest))
-    .sort(byBestRank)[0],
-);
+// Best Championship in the window, if any.
+add(recentAchievements.filter((row) => row.award === 'Champion').sort(byBestRank)[0]);
 
 // Fill to 8 with remaining Golds, favouring Finals and seasons not yet shown.
-const remainingGolds = achievements
+const remainingGolds = recentAchievements
   .filter((row) => row.award === 'Gold' && !selected.has(row))
   .sort((a, b) => {
     const aFinal = /Final/i.test(a.contest) ? 0 : 1;
@@ -144,7 +137,7 @@ const highlights = [...selected];
         title="Selected results"
         linkHref="/achievements/"
         linkLabel="Full record"
-        description="Three decades of contests, condensed to the results we are proudest of."
+        description="Five seasons of contests, from regional golds to the World Finals stage."
       />
 
       <AchievementTable rows={highlights} />
