@@ -10,7 +10,7 @@ const isActive = (target: string) =>
     current.startsWith('/members/'));
 ---
 
-<header class="site-header">
+<header class="site-header" data-header>
   <div class="container header-inner">
     <a class="brand" href={href('/')} aria-label={`${site.shortName} home`}>
       <img
@@ -22,6 +22,7 @@ const isActive = (target: string) =>
       />
       <span class="brand-type">
         <span class="brand-name">Competitive Programming Community</span>
+        <span class="brand-name brand-name--short" aria-hidden="true">HKU CPC</span>
         <span class="brand-sub">The University of Hong Kong</span>
       </span>
     </a>
@@ -40,7 +41,6 @@ const isActive = (target: string) =>
         ))}
       </nav>
 
-
       <button
         class="nav-toggle"
         type="button"
@@ -48,7 +48,7 @@ const isActive = (target: string) =>
         aria-controls="primary-navigation"
         data-nav-toggle
       >
-        <span class="nav-toggle-label">Menu</span>
+        <span class="nav-toggle-label" data-nav-toggle-label>Menu</span>
         <span class="nav-toggle-lines" aria-hidden="true">
           <span></span><span></span>
         </span>
@@ -58,29 +58,76 @@ const isActive = (target: string) =>
 </header>
 
 <script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
   const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const toggleLabel = document.querySelector<HTMLElement>('[data-nav-toggle-label]');
   const nav = document.querySelector<HTMLElement>('[data-nav]');
 
-  if (toggle && nav) {
-    const setOpen = (open: boolean) => {
+  if (header && toggle && nav) {
+    const isOpen = () => nav.dataset.open === 'true';
+
+    const focusablesInHeader = () =>
+      Array.from(
+        header.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+      ).filter((el) => el.getClientRects().length > 0);
+
+    const setOpen = (open: boolean, { returnFocus = false } = {}) => {
       nav.dataset.open = String(open);
       toggle.setAttribute('aria-expanded', String(open));
+      if (toggleLabel) toggleLabel.textContent = open ? 'Close' : 'Menu';
       document.body.classList.toggle('nav-open', open);
+      if (!open && returnFocus) toggle.focus();
     };
 
     toggle.addEventListener('click', () => {
-      setOpen(nav.dataset.open !== 'true');
+      if (isOpen()) {
+        setOpen(false);
+      } else {
+        setOpen(true);
+        nav.querySelector<HTMLAnchorElement>('a')?.focus();
+      }
     });
 
     nav.addEventListener('click', (event) => {
       if ((event.target as HTMLElement).closest('a')) setOpen(false);
     });
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && nav.dataset.open === 'true') {
+    document.addEventListener('click', (event) => {
+      if (isOpen() && !header.contains(event.target as Node)) {
         setOpen(false);
-        toggle.focus();
       }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!isOpen()) return;
+
+      if (event.key === 'Escape') {
+        setOpen(false, { returnFocus: true });
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const focusables = focusablesInHeader();
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (!first || !last) return;
+
+        const active = document.activeElement as HTMLElement | null;
+        const outside = !active || !focusables.includes(active);
+
+        if (outside || (event.shiftKey && active === first)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+        } else if (!event.shiftKey && active === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    const desktopQuery = window.matchMedia('(min-width: 861px)');
+    desktopQuery.addEventListener('change', (event) => {
+      if (event.matches && isOpen()) setOpen(false);
     });
   }
 </script>
