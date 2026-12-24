@@ -7,21 +7,62 @@ import JoinCta from '../components/JoinCta.astro';
 import { site, stats } from '../data/site';
 import { formatSeason } from '../lib/season';
 import { posts } from '../data/news';
-import { achievements } from '../data/achievements';
+import { achievements, type Achievement } from '../data/achievements';
 import { href } from '../lib/url';
 
 const latest = posts.slice(0, 3);
-const medalRows = achievements.filter((item) =>
-  ['Gold', 'Silver', 'Bronze', 'Champion'].includes(item.award),
+
+const rankValue = (row: Achievement) => {
+  const value = Number.parseInt(row.rank, 10);
+  return Number.isNaN(value) ? Number.POSITIVE_INFINITY : value;
+};
+const dateValue = (row: Achievement) => row.date ?? `${row.year}-01-01`;
+const byBestRank = (a: Achievement, b: Achievement) =>
+  rankValue(a) - rankValue(b) || dateValue(b).localeCompare(dateValue(a));
+
+const selected = new Set<Achievement>();
+const add = (row?: Achievement) => {
+  if (row) selected.add(row);
+};
+
+// Founding era: best-ranked result from before 2000, breaking ties by earliest date.
+const pre2000 = achievements
+  .filter((row) => row.year < 2000)
+  .sort((a, b) => rankValue(a) - rankValue(b) || dateValue(a).localeCompare(dateValue(b)));
+add(pre2000[0]);
+
+// Two best World Finals finishes.
+const worldFinals = achievements
+  .filter((row) => row.category === 'World Finals')
+  .sort(byBestRank);
+worldFinals.slice(0, 2).forEach(add);
+
+// Signature honours: best Championship plus the strongest Finals Gold.
+add(achievements.filter((row) => row.award === 'Champion').sort(byBestRank)[0]);
+add(
+  achievements
+    .filter((row) => row.award === 'Gold' && /Final/i.test(row.contest))
+    .sort(byBestRank)[0],
 );
-const selectedKeys = new Set<string>();
-for (const row of medalRows) {
-  selectedKeys.add(`${row.date ?? row.year}|${row.contest}`);
-  if (selectedKeys.size === 2) break;
+
+// Fill to 8 with remaining Golds, favouring Finals and seasons not yet shown.
+const remainingGolds = achievements
+  .filter((row) => row.award === 'Gold' && !selected.has(row))
+  .sort((a, b) => {
+    const aFinal = /Final/i.test(a.contest) ? 0 : 1;
+    const bFinal = /Final/i.test(b.contest) ? 0 : 1;
+    return aFinal - bFinal || byBestRank(a, b);
+  });
+const usedYears = () => new Set([...selected].map((row) => row.year));
+for (const preferUnusedYear of [true, false]) {
+  for (const row of remainingGolds) {
+    if (selected.size >= 8) break;
+    if (selected.has(row)) continue;
+    if (preferUnusedYear && usedYears().has(row.year)) continue;
+    selected.add(row);
+  }
 }
-const selected = medalRows.filter((row) =>
-  selectedKeys.has(`${row.date ?? row.year}|${row.contest}`),
-);
+const highlights = [...selected];
 ---
 
 <BaseLayout title="Home">
@@ -106,7 +147,7 @@ const selected = medalRows.filter((row) =>
         description="Three decades of contests, condensed to the results we are proudest of."
       />
 
-      <AchievementTable rows={selected} />
+      <AchievementTable rows={highlights} />
     </div>
   </section>
 

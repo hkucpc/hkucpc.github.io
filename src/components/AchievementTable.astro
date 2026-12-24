@@ -32,59 +32,81 @@ const displayDate = (row: Achievement) => {
   const [year, month, day] = row.date.split('-');
   return `${Number(day)} ${months[Number(month) - 1]} ${year}`;
 };
+const categoryLabel = (row: Achievement): string | null => {
+  switch (row.category) {
+    case 'World Finals':
+      return /world finals/i.test(row.contest) ? null : 'ICPC World Finals';
+    case 'Regional':
+      return /\bregional\b/i.test(row.contest) ? null : 'Regional';
+    case 'CCPC':
+      return /\bccpc\b/i.test(row.contest) ? null : 'CCPC';
+    case 'Local':
+      return /\blocal\b/i.test(row.contest) ? null : 'Local';
+    default:
+      return null;
+  }
+};
 ---
 
-<div class:list={['results', 'results--full', { 'results--by-season': showCategory, 'results--no-year': !showYear }]}>
-  <div class="result-row result-row--head mono" aria-hidden="true">
-    {showYear && <span>Date</span>}
-    <span>Contest</span>
-    <span>Team</span>
-    <span>Award</span>
-  </div>
-  {sortedRows.map((row, index) => {
-    const team = getTeamRef(row.teamId);
-    const previous = sortedRows[index - 1];
-    const next = sortedRows[index + 1];
-    const showMeta =
-      !previous ||
-      dateValue(previous) !== dateValue(row) ||
-      previous.contest !== row.contest;
-    const groupEnd =
-      !next ||
-      dateValue(next) !== dateValue(row) ||
-      next.contest !== row.contest;
-    return (
-      <div class:list={['result-row', { 'result-row--group-end': groupEnd }]}>
-        {showYear && (
-          <span class="result-year mono">{showMeta ? displayDate(row) : ''}</span>
-        )}
-        <span class="result-contest">
-          {showMeta && (
-            <>
-              {row.contest}
-              <span class="result-category mono">
-                {row.category === 'World Finals' ? 'ICPC World Finals' : row.category}
-              </span>
-              {row.note && <span class="result-note">{row.note}</span>}
-            </>
+<table class:list={['results', 'results--full', { 'results--by-season': showCategory, 'results--no-year': !showYear }]}>
+  <thead>
+    <tr class="result-row result-row--head mono">
+      {showYear && <th scope="col">Date</th>}
+      <th scope="col">Contest</th>
+      <th scope="col">Team</th>
+      <th scope="col" class="result-award">Award</th>
+    </tr>
+  </thead>
+  <tbody>
+    {sortedRows.map((row, index) => {
+      const team = getTeamRef(row.teamId);
+      const previous = sortedRows[index - 1];
+      const next = sortedRows[index + 1];
+      const showMeta =
+        !previous ||
+        dateValue(previous) !== dateValue(row) ||
+        previous.contest !== row.contest;
+      const groupEnd =
+        !next ||
+        dateValue(next) !== dateValue(row) ||
+        next.contest !== row.contest;
+      const label = categoryLabel(row);
+      return (
+        <tr
+          class:list={[
+            'result-row',
+            { 'result-row--group-end': groupEnd, 'result-row--grouped': !showMeta },
+          ]}
+        >
+          {showYear && (
+            <td class="result-year mono">{showMeta ? displayDate(row) : ''}</td>
           )}
-        </span>
-        <span class="result-team">
-          {team ? (
-            team.hasPage ? (
-              <a href={href(`/people/${team.id}/`)}>{team.name}</a>
+          <td class="result-contest">
+            {showMeta && (
+              <>
+                {row.contest}
+                {label && <span class="result-category mono">{label}</span>}
+                {row.note && <span class="result-note">{row.note}</span>}
+              </>
+            )}
+          </td>
+          <td class="result-team">
+            {team ? (
+              team.hasPage ? (
+                <a href={href(`/people/${team.id}/`)}>{team.name}</a>
+              ) : (
+                team.name
+              )
+            ) : row.category === 'Local' ? (
+              'HKU'
             ) : (
-              team.name
-            )
-          ) : row.category === 'Local' ? (
-            'HKU'
-          ) : (
-            '—'
-          )}
-        </span>
-        <span><Award award={row.award} rank={row.rank} /></span>
-      </div>
-    );
-  })}
-  {rows.length === 0 && <p class="results-empty">No results recorded.</p>}
-</div>
+              '—'
+            )}
+          </td>
+          <td class="result-award"><Award award={row.award} rank={row.rank} /></td>
+        </tr>
+      );
+    })}
+  </tbody>
+</table>
+{rows.length === 0 && <p class="results-empty">No results recorded.</p>}
