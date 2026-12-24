@@ -365,8 +365,8 @@ export const teamSeasons: Team[] = [
     id: "2023-cant-enter-hw-312",
     season: "2023",
     name: "Cant enter HW 312",
-    alternate: "開门呀呀呀",
-    alternateLang: "zh-Hans",
+    alternate: "開門呀呀呀",
+    alternateLang: "zh-Hant",
     members: [
       "xinzhuang-xiong",
       "tsz-ching-chan",
