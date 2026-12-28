@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import type { Post } from '../../data/news';
 import { posts } from '../../data/news';
+import { getContestByNewsSlug } from '../../data/contests';
 import { href } from '../../lib/url';
 
 export function getStaticPaths() {
@@ -17,6 +18,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
+const contest = getContestByNewsSlug(post.slug);
 const related = posts.filter((item) => item.slug !== post.slug).slice(0, 2);
 const index = posts.findIndex((item) => item.slug === post.slug);
 const next = posts[(index + 1) % posts.length];
@@ -56,6 +58,12 @@ const renderInline = (text: string) =>
         <div class="article-tags">
           {post.tags.map((tag) => <span class="tag mono">{tag}</span>)}
         </div>
+        {contest && (
+          <div class="article-aside-contest">
+            <p class="kicker">Contest</p>
+            <a href={href(`/contests/${contest.slug}/`)}>View contest page →</a>
+          </div>
+        )}
         <p class="article-aside-note">
           Written by the HKU Competitive Programming Community.
         </p>
