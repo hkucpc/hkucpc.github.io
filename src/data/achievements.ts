@@ -223,6 +223,15 @@ export const achievements: Achievement[] = [
     category: 'World Finals',
   },
   {
+    year: 2022,
+    date: "2023-06-10",
+    contest: "ACM-HK Programming Contest",
+    teamId: "2022-a-drop-table-teams",
+    award: 'Position',
+    rank: '3rd',
+    category: 'Local',
+  },
+  {
     year: 2024,
     date: "2024-12-27",
     contest: "49th ICPC Asia East Continent Final, Xi’an",
