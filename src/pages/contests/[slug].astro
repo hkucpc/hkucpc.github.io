@@ -63,7 +63,18 @@ const dek = `${results.length} HKU ${results.length === 1 ? 'result' : 'results'
 const photos = contest.photos;
 const news = contest.news;
 const boardUrl = contest.boardUrl;
-const boardLabel = boardUrl ? boardUrl.replace(/^https?:\/\//, '') : '';
+const boardHost = boardUrl ? new URL(boardUrl).hostname : '';
+const boardLabel =
+  boardHost === 'xcpcio.com'
+    ? 'XCPCIO / Board'
+    : boardHost === 'web.archive.org'
+      ? 'Web Archive / Scoreboard'
+      : 'Scoreboard';
+const boardDescription =
+  boardHost === 'xcpcio.com'
+    ? 'Full standings for this contest on XCPCIO.'
+    : 'Full standings for this contest.';
+const boardDisplayUrl = boardUrl ? boardUrl.replace(/^https?:\/\//, '') : '';
 
 const hasPhotos = photos.length > 0;
 const hasNews = news.length > 0;
@@ -174,16 +185,16 @@ const boardIndex = hasBoard ? nextIndex() : '';
         <SectionHead
           index={boardIndex}
           title="Scoreboard"
-          description="Full standings for this contest on XCPCIO."
+          description={boardDescription}
         />
         <a class="contest-board" href={boardUrl} target="_blank" rel="noreferrer">
           <span class="contest-board-main">
-            <span class="contest-board-label mono">XCPCIO / Board</span>
+            <span class="contest-board-label mono">{boardLabel}</span>
             <span class="contest-board-title">
               Open full scoreboard
               <span class="contest-board-arrow" aria-hidden="true">↗</span>
             </span>
-            <span class="contest-board-url mono">{boardLabel}</span>
+            <span class="contest-board-url mono">{boardDisplayUrl}</span>
           </span>
         </a>
       </div>

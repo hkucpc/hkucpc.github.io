@@ -251,6 +251,12 @@ export const contestDetails: ContestDetails[] = [
     boardUrl: 'https://xcpcio.com/board/icpc/47th/jinan',
   },
   {
+    year: 2022,
+    contest: 'ACM-HK Programming Contest',
+    boardUrl:
+      'https://web.archive.org/web/20240416025548/http://acmhk.cse.cuhk.edu.hk/contest/2023/Scoreboard-ACMHK2023.png',
+  },
+  {
     year: 2023,
     contest: 'ACM-HK Programming Contest',
     newsSlugs: ['acm-hk-2024'],

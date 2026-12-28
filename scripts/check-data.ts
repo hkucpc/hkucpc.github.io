@@ -170,7 +170,10 @@ if (featuredCount > 1) {
 
 // Contests -----------------------------------------------------------------
 const contestSlugs = new Set<string>();
-const boardUrlPattern = /^https:\/\/xcpcio\.com\/board\/[a-z0-9][a-z0-9/_-]*$/i;
+const boardUrlPatterns = [
+  /^https:\/\/xcpcio\.com\/board\/[a-z0-9][a-z0-9/_-]*$/i,
+  /^https:\/\/web\.archive\.org\/web\/\d+\/https?:\/\/[^\s]+$/,
+];
 
 for (const contest of contests) {
   if (contestSlugs.has(contest.slug)) {
@@ -194,7 +197,10 @@ for (const details of contestDetails) {
   }
 
   if (details.boardUrl) {
-    if (!boardUrlPattern.test(details.boardUrl) || details.boardUrl.endsWith('/')) {
+    if (
+      !boardUrlPatterns.some((pattern) => pattern.test(details.boardUrl ?? '')) ||
+      details.boardUrl.endsWith('/')
+    ) {
       fail(`${label}: invalid boardUrl "${details.boardUrl}"`);
     }
   }
