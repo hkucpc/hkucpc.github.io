@@ -251,17 +251,17 @@ export const contestDetails: ContestDetails[] = [
     boardUrl: 'https://xcpcio.com/board/icpc/47th/jinan',
   },
   {
-    year: 2022,
+    year: 2023,
     contest: 'ACM-HK Programming Contest',
     newsSlugs: ['acm-hk-2024'],
     photos: [
       {
-        src: '/contests/acm-hk-programming-contest-2022-01.webp',
+        src: '/contests/acm-hk-programming-contest-2023-01.webp',
         alt: 'HKU team Cargo, Run! holding certificates in front of the scoreboard at the ACM-HK Programming Contest 2024',
         caption: 'Cargo, Run! at PolyU.',
       },
       {
-        src: '/contests/acm-hk-programming-contest-2022-02.webp',
+        src: '/contests/acm-hk-programming-contest-2023-02.webp',
         alt: 'ACM Hong Kong Chapter winner certificate for Cargo, Run!, 3rd Place Team at the ACM-HK Programming Contest 2024',
         caption: '3rd Place Team certificate.',
       },

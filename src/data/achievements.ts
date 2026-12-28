@@ -295,7 +295,7 @@ export const achievements: Achievement[] = [
     category: 'Regional',
   },
   {
-    year: 2022,
+    year: 2023,
     date: "2024-06-08",
     contest: "ACM-HK Programming Contest",
     teamId: "2022-cargo-run",
