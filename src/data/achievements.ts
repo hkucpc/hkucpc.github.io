@@ -298,7 +298,7 @@ export const achievements: Achievement[] = [
     year: 2023,
     date: "2024-06-08",
     contest: "ACM-HK Programming Contest",
-    teamId: "2022-cargo-run",
+    teamId: "2023-cargo-run",
     award: 'Position',
     rank: '3rd',
     category: 'Local',
