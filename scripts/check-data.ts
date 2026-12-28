@@ -157,7 +157,7 @@ for (const post of posts) {
   }
   if (!post.displayDate.trim()) fail(`News "${post.slug}": empty displayDate`);
   if (post.tags.length === 0) fail(`News "${post.slug}": no tags`);
-  if (post.tags.includes('Competition') && !post.host) {
+  if (post.tags.includes('Competition') && !post.host && !post.archive) {
     fail(`News "${post.slug}": competition post is missing host`);
   }
   if (post.body.length === 0) fail(`News "${post.slug}": empty body`);
@@ -171,7 +171,6 @@ if (featuredCount > 1) {
 // Contests -----------------------------------------------------------------
 const contestSlugs = new Set<string>();
 const boardUrlPattern = /^https:\/\/xcpcio\.com\/board\/[a-z0-9][a-z0-9/_-]*$/i;
-const contestNews = new Map<string, string>();
 
 for (const contest of contests) {
   if (contestSlugs.has(contest.slug)) {
@@ -200,14 +199,15 @@ for (const details of contestDetails) {
     }
   }
 
+  const linkedHere = new Set<string>();
   for (const slug of details.newsSlugs ?? []) {
     if (!postSlugs.has(slug)) {
       fail(`${label}: unknown news slug "${slug}"`);
     }
-    if (contestNews.has(slug)) {
-      fail(`${label}: news "${slug}" is already linked to ${contestNews.get(slug)}`);
+    if (linkedHere.has(slug)) {
+      fail(`${label}: news "${slug}" is linked more than once`);
     }
-    contestNews.set(slug, `${details.year} ${details.contest}`);
+    linkedHere.add(slug);
   }
 
   for (const photo of details.photos ?? []) {

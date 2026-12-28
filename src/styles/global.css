@@ -2962,8 +2962,10 @@ time {
 }
 
 .article-aside-contest a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  width: fit-content;
+  max-width: 100%;
   min-height: 1.75rem;
   font-size: 0.8125rem;
   font-weight: 500;
