@@ -162,6 +162,20 @@ for (const post of posts) {
   }
   if (post.body.length === 0) fail(`News "${post.slug}": empty body`);
   if (post.featured) featuredCount += 1;
+
+  for (const photo of post.photos ?? []) {
+    if (!photo.alt.trim()) {
+      fail(`News "${post.slug}": photo "${photo.src}" is missing alt text`);
+    }
+    if (!photo.src.startsWith('/news/')) {
+      fail(`News "${post.slug}": photo "${photo.src}" must be under /news/`);
+      continue;
+    }
+    const file = join(process.cwd(), 'public', photo.src.replace(/^\//, ''));
+    if (!existsSync(file)) {
+      fail(`News "${post.slug}": photo file not found at public${photo.src}`);
+    }
+  }
 }
 
 if (featuredCount > 1) {
@@ -214,20 +228,6 @@ for (const details of contestDetails) {
       fail(`${label}: news "${slug}" is linked more than once`);
     }
     linkedHere.add(slug);
-  }
-
-  for (const photo of details.photos ?? []) {
-    if (!photo.alt.trim()) {
-      fail(`${label}: photo "${photo.src}" is missing alt text`);
-    }
-    if (!photo.src.startsWith('/contests/')) {
-      fail(`${label}: photo "${photo.src}" must be under /contests/`);
-      continue;
-    }
-    const file = join(process.cwd(), 'public', photo.src.replace(/^\//, ''));
-    if (!existsSync(file)) {
-      fail(`${label}: photo file not found at public${photo.src}`);
-    }
   }
 }
 

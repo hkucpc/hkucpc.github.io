@@ -8,6 +8,13 @@ export type NewsTag =
   | 'Announcement'
   | 'Community';
 
+export interface NewsPhoto {
+  /** Path under public/, e.g. "/news/acm-hk-2024-01.webp". */
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface Post {
   slug: string;
   title: string;
@@ -21,6 +28,7 @@ export interface Post {
   host?: string;
   links?: { label: string; href: string }[];
   body: string[];
+  photos?: NewsPhoto[];
 }
 
 export const posts: Post[] = [
@@ -152,6 +160,13 @@ export const posts: Post[] = [
     body: [
       'Congratulations to HKU team “Team name ddl today” for winning 3rd place at the ACM-HK Programming Contest 2026!',
     ],
+    photos: [
+      {
+        src: '/news/acm-hk-2026-01.webp',
+        alt: 'Team name ddl today and teammates in front of the ACM-HK Programming Contest scoreboard',
+        caption: 'Team name ddl today at the ACM-HK Programming Contest 2026.',
+      },
+    ],
   },
   {
     slug: 'regional-contests-2025-26',
@@ -164,6 +179,18 @@ export const posts: Post[] = [
       'The regional season closed with one gold, three silver and two bronze medals for HKU.',
     body: [
       'The regional contests of academic year 2025–26 have finished. Congratulations to the HKU teams, who won a total of 1 gold medal, 3 silver medals and 2 bronze medals!',
+    ],
+    photos: [
+      {
+        src: '/news/regional-contests-2025-26-01.webp',
+        alt: 'HKU teams at the 50th ICPC Asia Nanjing Regional',
+        caption: 'HKU at the 50th ICPC Asia Nanjing Regional.',
+      },
+      {
+        src: '/news/regional-contests-2025-26-02.webp',
+        alt: 'HKU teams at the 50th ICPC Asia Shanghai Regional',
+        caption: 'HKU at the 50th ICPC Asia Shanghai Regional.',
+      },
     ],
   },
   {
@@ -178,6 +205,18 @@ export const posts: Post[] = [
     body: [
       'Congratulations to the HKU team for their impressive performance at the 49th International Collegiate Programming Contest (ICPC) World Finals, held on 1–4 September 2025 in Baku, Azerbaijan!',
       'Hot Kpop Union finished 40th and received a Certificate of Achievement.',
+    ],
+    photos: [
+      {
+        src: '/news/world-finals-2025-baku-01.webp',
+        alt: 'HKU team at the 49th ICPC World Finals in Baku',
+        caption: 'Hot Kpop Union at the 49th ICPC World Finals.',
+      },
+      {
+        src: '/news/world-finals-2025-baku-02.webp',
+        alt: 'Certificate of Achievement for 40th place at the 49th ICPC World Finals',
+        caption: 'Certificate of Achievement: 40th place.',
+      },
     ],
   },
   {
@@ -206,6 +245,18 @@ export const posts: Post[] = [
       'The regional contests of academic year 2024–25 have finished. Congratulations to the 4 teams from HKU, who won a total of 2 gold medals, 1 silver medal and 5 bronze medals!',
       'Hot Kpop Union also advanced to the 49th World Finals.',
     ],
+    photos: [
+      {
+        src: '/news/regional-contests-2024-25-01.webp',
+        alt: 'HKU teams at the 49th ICPC Asia Nanjing Regional',
+        caption: 'HKU at the 49th ICPC Asia Nanjing Regional.',
+      },
+      {
+        src: '/news/regional-contests-2024-25-02.webp',
+        alt: 'HKU teams at the 49th ICPC Asia Hangzhou Regional',
+        caption: 'HKU at the 49th ICPC Asia Hangzhou Regional.',
+      },
+    ],
   },
   {
     slug: 'acm-hk-2024',
@@ -219,6 +270,18 @@ export const posts: Post[] = [
       'Team Cargo, Run! won the 3rd Place Team Award at the ACM-HK Programming Contest 2024 at PolyU.',
     body: [
       'A big thumbs up to HKU team “Cargo, Run!” for winning the 3rd Place Team Award at the ACM-HK Programming Contest 2024, held at PolyU on 8 June 2024.',
+    ],
+    photos: [
+      {
+        src: '/news/acm-hk-2024-01.webp',
+        alt: 'HKU team Cargo, Run! holding certificates in front of the scoreboard at the ACM-HK Programming Contest 2024',
+        caption: 'Cargo, Run! at PolyU.',
+      },
+      {
+        src: '/news/acm-hk-2024-02.webp',
+        alt: 'ACM Hong Kong Chapter winner certificate for Cargo, Run!, 3rd Place Team at the ACM-HK Programming Contest 2024',
+        caption: '3rd Place Team certificate.',
+      },
     ],
   },
   {
@@ -234,6 +297,18 @@ export const posts: Post[] = [
       'Congratulations to the HKU team for their impressive performance at the 47th International Collegiate Programming Contest (ICPC) World Finals, held on 14–19 April 2024 in Luxor, Egypt!',
       'The HKU team, named “I am not in danger. I am the danger.”, finished 36th at the finals. It had ranked 5th among 296 universities in Asia East and was one of the 16 teams that secured a ticket for the World Finals — the second time in the past decade that an HKU team had advanced to the ICPC World Finals.',
     ],
+    photos: [
+      {
+        src: '/news/world-finals-2024-luxor-01.webp',
+        alt: 'HKU team at their desk at the 47th ICPC World Finals in Luxor',
+        caption: 'I am not in danger. I am the danger. at the 47th ICPC World Finals.',
+      },
+      {
+        src: '/news/world-finals-2024-luxor-02.webp',
+        alt: 'Certificate of Achievement for 36th place at the 47th ICPC World Finals',
+        caption: 'Certificate of Achievement: 36th place.',
+      },
+    ],
   },
   {
     slug: 'regional-contests-2023-24',
@@ -246,6 +321,18 @@ export const posts: Post[] = [
       'The 2023–24 regional season brought an outstanding local team award, two gold, two silver and five bronze medals.',
     body: [
       'The regional contests of academic year 2023–24 have finished. Congratulations to the 4 teams from HKU, who won 1 outstanding local team award, 2 gold medals, 2 silver medals and 5 bronze medals!',
+    ],
+    photos: [
+      {
+        src: '/news/regional-contests-2023-24-01.webp',
+        alt: 'Two HKU students on the contest floor at the 2023 East Continent Final in Shanghai',
+        caption: 'HKU on the contest floor.',
+      },
+      {
+        src: '/news/regional-contests-2023-24-02.webp',
+        alt: 'Team Better rua turtle at their desk with balloons at the 2023 East Continent Final',
+        caption: 'Better rua turtle, silver medallists.',
+      },
     ],
   },
   {
@@ -268,6 +355,18 @@ export const posts: Post[] = [
         href: 'https://appsrv.cse.cuhk.edu.hk/~acmhk/contest/2022/Scoreboard-ACMHK2022.pdf',
       },
     ],
+    photos: [
+      {
+        src: '/news/acm-hk-2022-01.webp',
+        alt: 'HKU team working at computers during the ACM-HK Programming Contest 2022',
+        caption: 'The Sorting Hat says we belong to Azkaban at work.',
+      },
+      {
+        src: '/news/acm-hk-2022-02.webp',
+        alt: 'The HKU team and their coach holding certificates in front of the ACM-HK Programming Contest 2022 banner',
+        caption: 'The Sorting Hat says we belong to Azkaban with their certificates.',
+      },
+    ],
   },
   {
     slug: 'ec-final-2018-xian',
@@ -280,6 +379,13 @@ export const posts: Post[] = [
     body: [
       'Team “^^rising hairline^^” won a gold medal at the ACM-ICPC Asia East Continent Final on 16 December by solving 5 problems out of 12. They ranked 32nd among 382 teams.',
       'Thanks for their hard work, and congratulations on their achievement!',
+    ],
+    photos: [
+      {
+        src: '/news/ec-final-2018-xian-01.webp',
+        alt: 'Team ^^rising hairline^^ at the East Continent Final in Xi’an',
+        caption: '^^rising hairline^^, gold medallists.',
+      },
     ],
   },
   {
@@ -296,6 +402,13 @@ export const posts: Post[] = [
       'Team “GMT+7” solved 7 out of 12 problems, ranked 5th out of 114 teams and won a gold medal. Congratulations!',
     ],
     links: [{ label: 'CCPC Finals 2018 report', href: 'https://ccpc.io/post/163' }],
+    photos: [
+      {
+        src: '/news/ccpc-finals-2018-shenzhen-01.webp',
+        alt: 'Team GMT+7 holding balloons at the CCPC Final in Shenzhen',
+        caption: 'GMT+7, gold medallists.',
+      },
+    ],
   },
   {
     slug: 'nanjing-regional-2018',
@@ -307,6 +420,13 @@ export const posts: Post[] = [
     excerpt: 'The team solved 5 of 13 problems for a silver medal at the 43rd ICPC Asia Nanjing Regional.',
     body: [
       'Team “^^rising hairline^^” solved 5 out of 13 challenging problems and won a silver medal at the ACM-ICPC Asia Nanjing Regional Contest on 14 October. Great job!',
+    ],
+    photos: [
+      {
+        src: '/news/nanjing-regional-2018-01.webp',
+        alt: 'Team ^^rising hairline^^ holding balloons at the Nanjing regional contest',
+        caption: '^^rising hairline^^, silver medallists.',
+      },
     ],
   },
   {
@@ -323,6 +443,18 @@ export const posts: Post[] = [
       'This year’s ACM-HK Programming Contest was held at City University of Hong Kong on 23 June. Team “--Div3 Borderline--” solved 6 problems out of 7, “defending” HKU’s first runner-up position.',
       'Thanks to Haley Kwok from “--Div3 Borderline--”, who shared the team’s solutions to the contest problems.',
     ],
+    photos: [
+      {
+        src: '/news/acm-hk-2018-01.webp',
+        alt: 'Team --Div3 Borderline-- with balloons at the ACM-HK Programming Contest 2018',
+        caption: '--Div3 Borderline--.',
+      },
+      {
+        src: '/news/acm-hk-2018-02.webp',
+        alt: 'Team --Div3 Borderline-- receiving their award on stage',
+        caption: 'First runner-up.',
+      },
+    ],
   },
   {
     slug: 'ec-league-final-2017-shanghai',
@@ -336,6 +468,13 @@ export const posts: Post[] = [
       'At the East Continent League Final held by Shanghai University in Shanghai on 17 December, team “Aha!” solved 8 problems out of 13, winning a silver medal. Congratulations!',
       'Can you outperform them and advance to the World Final next year?',
     ],
+    photos: [
+      {
+        src: '/news/ec-league-final-2017-shanghai-01.webp',
+        alt: 'Team Aha! at the East Continent League Final in Shanghai',
+        caption: 'Aha!, silver medallists.',
+      },
+    ],
   },
   {
     slug: 'hong-kong-regional-2017',
@@ -347,6 +486,18 @@ export const posts: Post[] = [
     excerpt: 'Hosted by PolyU, the team solved 9 of 11 problems for a silver medal.',
     body: [
       'At the Hong Kong Regional Contest held by PolyU, team “Aha!” solved 9 problems out of 11, winning a silver medal. Congratulations!',
+    ],
+    photos: [
+      {
+        src: '/news/hong-kong-regional-2017-01.webp',
+        alt: 'Team Aha! holding balloons at the Hong Kong Regional',
+        caption: 'Aha! at PolyU.',
+      },
+      {
+        src: '/news/hong-kong-regional-2017-02.webp',
+        alt: 'Team Aha! on stage at the Hong Kong Regional award ceremony',
+        caption: 'Aha! on stage.',
+      },
     ],
   },
   {
@@ -360,6 +511,28 @@ export const posts: Post[] = [
       'HKU teams won gold in Xi’an, silver in Xi’an and Qingdao, and bronze in Qingdao.',
     body: [
       'HKU teams performed excellently at the ACM-ICPC Asia Regional Contests 2017. Team “Aha!” won a gold medal in Xi’an; team “Too young to AC” won a silver medal in Xi’an and a bronze medal in Qingdao; team “Turtle Racer” won a silver medal in Qingdao. Congratulations!',
+    ],
+    photos: [
+      {
+        src: '/news/regional-contests-2017-01.webp',
+        alt: 'Team Aha! at the Xi’an regional contest',
+        caption: 'Aha! at the Xi’an site.',
+      },
+      {
+        src: '/news/regional-contests-2017-02.webp',
+        alt: 'Team Too young to AC at the Xi’an regional contest',
+        caption: 'Too young to AC at the Xi’an site.',
+      },
+      {
+        src: '/news/regional-contests-2017-03.webp',
+        alt: 'Team Too young to AC at the Qingdao regional contest',
+        caption: 'Too young to AC at the Qingdao site.',
+      },
+      {
+        src: '/news/regional-contests-2017-04.webp',
+        alt: 'Team Turtle Racer at the Qingdao regional contest',
+        caption: 'Turtle Racer at the Qingdao site.',
+      },
     ],
   },
   {
@@ -399,6 +572,38 @@ export const posts: Post[] = [
       'At the 2012 ACM-ICPC Asia regionals, GMT won the Hanoi site, IT Genius finished 3rd, and Azureus came 4th in Jakarta.',
     body: [
       'HKU teams performed excellently at the ACM-ICPC Asia Regional Contests 2012. At the Jakarta site, Azureus finished 4th. At the Hanoi site, GMT won the championship, IT Genius ranked 3rd, and Sisyphus also performed well. Congratulations to them!',
+    ],
+    photos: [
+      {
+        src: '/news/regional-contests-2012-01.webp',
+        alt: 'HKU teams and supporters gathered outside the contest venue in Hanoi',
+        caption: 'HKU teams in Hanoi.',
+      },
+      {
+        src: '/news/regional-contests-2012-02.webp',
+        alt: 'Team GMT receiving the champion award on stage at the closing ceremony in Hanoi',
+        caption: 'Champion team GMT.',
+      },
+      {
+        src: '/news/regional-contests-2012-03.webp',
+        alt: 'Team GMT holding the trophy and certificate in front of the Hanoi contest banner',
+        caption: 'GMT, champions.',
+      },
+      {
+        src: '/news/regional-contests-2012-04.webp',
+        alt: 'Team IT Genius in front of the Hanoi contest banner',
+        caption: 'IT Genius, 3rd place.',
+      },
+      {
+        src: '/news/regional-contests-2012-05.webp',
+        alt: 'Team Sisyphus in front of the Hanoi contest banner',
+        caption: 'Sisyphus.',
+      },
+      {
+        src: '/news/regional-contests-2012-06.webp',
+        alt: 'Team Azureus on stage at the Jakarta regional contest',
+        caption: 'Azureus, 4th place.',
+      },
     ],
   },
 ];

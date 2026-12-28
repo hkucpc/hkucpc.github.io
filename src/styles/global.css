@@ -2152,18 +2152,19 @@ time {
   flex: none;
 }
 
-.contest-gallery {
+.article-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-  gap: clamp(1.25rem, 2.5vw, 2rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 2rem 0;
 }
 
-.contest-photo {
+.article-photo {
   padding-top: 0.75rem;
   border-top: 1px solid var(--line);
 }
 
-.contest-photo img {
+.article-photo img {
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
@@ -2171,7 +2172,7 @@ time {
   border: 1px solid var(--line);
 }
 
-.contest-photo figcaption {
+.article-photo figcaption {
   margin-top: 0.65rem;
   font-size: 0.8125rem;
   line-height: 1.5;

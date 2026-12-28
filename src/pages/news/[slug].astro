@@ -87,6 +87,16 @@ const renderInline = (text: string) =>
           }
           return <p set:html={renderInline(block)} />;
         })}
+        {post.photos && post.photos.length > 0 && (
+          <div class="article-gallery">
+            {post.photos.map((photo) => (
+              <figure class="article-photo">
+                <img src={href(photo.src)} alt={photo.alt} loading="lazy" decoding="async" />
+                {photo.caption && <figcaption>{photo.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )}
         {post.links?.map((link) => (
           <p>
             <a href={link.href} target="_blank" rel="noreferrer">

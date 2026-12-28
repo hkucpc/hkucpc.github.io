@@ -60,7 +60,6 @@ const medalSummary = medalParts.length
   : '';
 const dek = `${results.length} HKU ${results.length === 1 ? 'result' : 'results'} on record${medalSummary}.`;
 
-const photos = contest.photos;
 const news = contest.news;
 const boardUrl = contest.boardUrl;
 const boardHost = boardUrl ? new URL(boardUrl).hostname : '';
@@ -77,20 +76,18 @@ if (boardUrl) {
   });
 }
 
-const hasPhotos = photos.length > 0;
 const hasNews = news.length > 0;
 const hasLinks = links.length > 0;
 let cursor = 1;
 const nextIndex = () => String(cursor++).padStart(2, '0');
 const resultsIndex = nextIndex();
-const photosIndex = hasPhotos ? nextIndex() : '';
 const newsIndex = hasNews ? nextIndex() : '';
 const linksIndex = hasLinks ? nextIndex() : '';
 ---
 
 <BaseLayout
   title={contest.name}
-  description={`HKU results, photos, news and links for ${contest.name}.`}
+  description={`HKU results, news and links for ${contest.name}.`}
 >
   <header class="member-head">
     <div class="container">
@@ -136,26 +133,6 @@ const linksIndex = hasLinks ? nextIndex() : '';
       </ul>
     </div>
   </section>
-
-  {hasPhotos && (
-    <section class="section">
-      <div class="container">
-        <SectionHead
-          index={photosIndex}
-          title="Photos"
-          description="Snapshots from the contest."
-        />
-        <div class="contest-gallery">
-          {photos.map((photo) => (
-            <figure class="contest-photo">
-              <img src={href(photo.src)} alt={photo.alt} loading="lazy" decoding="async" />
-              {photo.caption && <figcaption>{photo.caption}</figcaption>}
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
 
   {hasNews && (
     <section class="section">
