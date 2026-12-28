@@ -1,4 +1,7 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { achievements } from '../src/data/achievements';
+import { contestByKey, contestDetails, contests } from '../src/data/contests';
 import { posts } from '../src/data/news';
 import { people } from '../src/data/people';
 import { teamById } from '../src/data/teamRegistry';
@@ -154,21 +157,84 @@ for (const post of posts) {
   }
   if (!post.displayDate.trim()) fail(`News "${post.slug}": empty displayDate`);
   if (post.tags.length === 0) fail(`News "${post.slug}": no tags`);
-  if (post.tags.includes('Competition') && !post.host) {
+  if (post.tags.includes('Competition') && !post.host && !post.archive) {
     fail(`News "${post.slug}": competition post is missing host`);
   }
   if (post.body.length === 0) fail(`News "${post.slug}": empty body`);
   if (post.featured) featuredCount += 1;
+
+  for (const photo of post.photos ?? []) {
+    if (!photo.alt.trim()) {
+      fail(`News "${post.slug}": photo "${photo.src}" is missing alt text`);
+    }
+    if (!photo.src.startsWith('/news/')) {
+      fail(`News "${post.slug}": photo "${photo.src}" must be under /news/`);
+      continue;
+    }
+    const file = join(process.cwd(), 'public', photo.src.replace(/^\//, ''));
+    if (!existsSync(file)) {
+      fail(`News "${post.slug}": photo file not found at public${photo.src}`);
+    }
+  }
 }
 
 if (featuredCount > 1) {
   fail(`News has ${featuredCount} featured posts; expected at most one`);
 }
 
+// Contests -----------------------------------------------------------------
+const contestSlugs = new Set<string>();
+const boardUrlPatterns = [
+  /^https:\/\/xcpcio\.com\/board\/[a-z0-9][a-z0-9/_-]*$/i,
+  /^https:\/\/web\.archive\.org\/web\/\d+\/https?:\/\/[^\s]+$/,
+];
+
+for (const contest of contests) {
+  if (contestSlugs.has(contest.slug)) {
+    fail(`Duplicate contest slug: ${contest.slug}`);
+  }
+  contestSlugs.add(contest.slug);
+  if (!slugPattern.test(contest.slug)) {
+    fail(`Contest "${contest.year} ${contest.name}": invalid slug "${contest.slug}"`);
+  }
+  if (contest.rows.length === 0) {
+    fail(`Contest "${contest.year} ${contest.name}": no result rows`);
+  }
+}
+
+for (const details of contestDetails) {
+  const label = `Contest details (${details.year} ${details.contest})`;
+  const contest = contestByKey.get(`${details.year}|${details.contest}`);
+  if (!contest) {
+    fail(`${label}: no matching achievements entry`);
+    continue;
+  }
+
+  if (details.boardUrl) {
+    if (
+      !boardUrlPatterns.some((pattern) => pattern.test(details.boardUrl ?? '')) ||
+      details.boardUrl.endsWith('/')
+    ) {
+      fail(`${label}: invalid boardUrl "${details.boardUrl}"`);
+    }
+  }
+
+  const linkedHere = new Set<string>();
+  for (const slug of details.newsSlugs ?? []) {
+    if (!postSlugs.has(slug)) {
+      fail(`${label}: unknown news slug "${slug}"`);
+    }
+    if (linkedHere.has(slug)) {
+      fail(`${label}: news "${slug}" is linked more than once`);
+    }
+    linkedHere.add(slug);
+  }
+}
+
 // Summary ------------------------------------------------------------------
 console.log(
   `Checked ${teamSeasons.length} teams, ${Object.keys(people).length} people, ` +
-    `${achievements.length} achievements and ${posts.length} news posts.`,
+    `${achievements.length} achievements, ${contests.length} contests and ${posts.length} news posts.`,
 );
 
 for (const message of warnings) console.warn(`warning: ${message}`);

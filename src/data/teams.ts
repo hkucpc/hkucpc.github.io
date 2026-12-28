@@ -377,6 +377,19 @@ export const teamSeasons: Team[] = [
     ],
   },
   {
+    id: "2023-cargo-run",
+    season: "2023",
+    name: "Cargo, Run!",
+    members: [
+      "jiahe-jiang",
+      "anzhe-wang",
+      "shengyao-sun",
+    ],
+    honors: [
+      "3rd Place in ACM-HK Programming Contest",
+    ],
+  },
+  {
     id: "2022-i-am-not-in-danger-i-am-the-danger",
     season: "2022",
     name: "I am not in danger. I am the danger.",
@@ -997,19 +1010,6 @@ export const teamSeasons: Team[] = [
     members: [],
     honors: [
       "6th Place in 26th ACM-ICPC Asia Singapore Regional Contest",
-    ],
-  },
-  {
-    id: "2022-cargo-run",
-    season: "2022",
-    name: "Cargo, Run!",
-    members: [
-      "jiahe-jiang",
-      "anzhe-wang",
-      "shengyao-sun",
-    ],
-    honors: [
-      "3rd Place in ACM-HK Programming Contest",
     ],
   },
   {

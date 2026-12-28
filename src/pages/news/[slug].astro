@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import type { Post } from '../../data/news';
 import { posts } from '../../data/news';
+import { getContestsByNewsSlug } from '../../data/contests';
 import { href } from '../../lib/url';
 
 export function getStaticPaths() {
@@ -17,6 +18,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
+const contests = getContestsByNewsSlug(post.slug);
 const related = posts.filter((item) => item.slug !== post.slug).slice(0, 2);
 const index = posts.findIndex((item) => item.slug === post.slug);
 const next = posts[(index + 1) % posts.length];
@@ -56,8 +58,20 @@ const renderInline = (text: string) =>
         <div class="article-tags">
           {post.tags.map((tag) => <span class="tag mono">{tag}</span>)}
         </div>
+        {contests.length > 0 && (
+          <div class="article-aside-contest">
+            <p class="kicker">{contests.length === 1 ? 'Contest' : 'Contests'}</p>
+            {contests.map((contest) => (
+              <a href={href(`/contests/${contest.slug}/`)}>
+                {contests.length === 1 ? 'View contest page →' : `${contest.name} →`}
+              </a>
+            ))}
+          </div>
+        )}
         <p class="article-aside-note">
-          Written by the HKU Competitive Programming Community.
+          {post.archive
+            ? 'First published on the previous HKU CPC site.'
+            : 'Written by the HKU Competitive Programming Community.'}
         </p>
       </aside>
 
@@ -73,6 +87,16 @@ const renderInline = (text: string) =>
           }
           return <p set:html={renderInline(block)} />;
         })}
+        {post.photos && post.photos.length > 0 && (
+          <div class="article-gallery">
+            {post.photos.map((photo) => (
+              <figure class="article-photo">
+                <img src={href(photo.src)} alt={photo.alt} loading="lazy" decoding="async" />
+                {photo.caption && <figcaption>{photo.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )}
         {post.links?.map((link) => (
           <p>
             <a href={link.href} target="_blank" rel="noreferrer">

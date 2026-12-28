@@ -1,5 +1,6 @@
 ---
 import type { Achievement } from '../data/achievements';
+import { getContestByRow } from '../data/contests';
 import { getTeamRef } from '../data/teamRegistry';
 import { href } from '../lib/url';
 import Award from './Award.astro';
@@ -71,6 +72,7 @@ const categoryLabel = (row: Achievement): string | null => {
         dateValue(next) !== dateValue(row) ||
         next.contest !== row.contest;
       const label = categoryLabel(row);
+      const contest = getContestByRow(row);
       return (
         <tr
           class:list={[
@@ -84,7 +86,11 @@ const categoryLabel = (row: Achievement): string | null => {
           <td class="result-contest">
             {showMeta && (
               <>
-                {row.contest}
+                {contest ? (
+                  <a href={href(`/contests/${contest.slug}/`)}>{row.contest}</a>
+                ) : (
+                  row.contest
+                )}
                 {label && <span class="result-category mono">{label}</span>}
                 {row.note && <span class="result-note">{row.note}</span>}
               </>
