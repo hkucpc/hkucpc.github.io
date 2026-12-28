@@ -64,32 +64,33 @@ const photos = contest.photos;
 const news = contest.news;
 const boardUrl = contest.boardUrl;
 const boardHost = boardUrl ? new URL(boardUrl).hostname : '';
-const boardLabel =
-  boardHost === 'xcpcio.com'
-    ? 'XCPCIO / Board'
-    : boardHost === 'web.archive.org'
-      ? 'Web Archive / Scoreboard'
-      : 'Scoreboard';
-const boardDescription =
-  boardHost === 'xcpcio.com'
-    ? 'Full standings for this contest on XCPCIO.'
-    : 'Full standings for this contest.';
-const boardDisplayUrl = boardUrl ? boardUrl.replace(/^https?:\/\//, '') : '';
+const links: { label: string; href: string }[] = [];
+if (boardUrl) {
+  links.push({
+    label:
+      boardHost === 'xcpcio.com'
+        ? 'Scoreboard on XCPCIO'
+        : boardHost === 'web.archive.org'
+          ? 'Scoreboard (Web Archive)'
+          : 'Scoreboard',
+    href: boardUrl,
+  });
+}
 
 const hasPhotos = photos.length > 0;
 const hasNews = news.length > 0;
-const hasBoard = Boolean(boardUrl);
+const hasLinks = links.length > 0;
 let cursor = 1;
 const nextIndex = () => String(cursor++).padStart(2, '0');
 const resultsIndex = nextIndex();
 const photosIndex = hasPhotos ? nextIndex() : '';
 const newsIndex = hasNews ? nextIndex() : '';
-const boardIndex = hasBoard ? nextIndex() : '';
+const linksIndex = hasLinks ? nextIndex() : '';
 ---
 
 <BaseLayout
   title={contest.name}
-  description={`HKU results, photos, news and scoreboard links for ${contest.name}.`}
+  description={`HKU results, photos, news and links for ${contest.name}.`}
 >
   <header class="member-head">
     <div class="container">
@@ -179,24 +180,24 @@ const boardIndex = hasBoard ? nextIndex() : '';
     </section>
   )}
 
-  {hasBoard && boardUrl && (
+  {hasLinks && (
     <section class="section">
       <div class="container">
         <SectionHead
-          index={boardIndex}
-          title="Scoreboard"
-          description={boardDescription}
+          index={linksIndex}
+          title="Links"
+          description="Standings and other links for this contest."
         />
-        <a class="contest-board" href={boardUrl} target="_blank" rel="noreferrer">
-          <span class="contest-board-main">
-            <span class="contest-board-label mono">{boardLabel}</span>
-            <span class="contest-board-title">
-              Open full scoreboard
-              <span class="contest-board-arrow" aria-hidden="true">↗</span>
-            </span>
-            <span class="contest-board-url mono">{boardDisplayUrl}</span>
-          </span>
-        </a>
+        <ul class="contest-links">
+          {links.map((link) => (
+            <li>
+              <a href={link.href} target="_blank" rel="noreferrer">
+                <span class="contest-link-label">{link.label}</span>
+                <span class="contest-link-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )}
