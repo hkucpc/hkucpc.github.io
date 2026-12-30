@@ -147,7 +147,7 @@ export const achievements: Achievement[] = [
     contest: "50th ICPC Asia East Continent Final, Hangzhou",
     teamId: "2025-hot-kpop-union",
     award: 'Silver',
-    rank: '43rd',
+    rank: '41st',
     category: 'Regional',
   },
   {
@@ -319,7 +319,7 @@ export const achievements: Achievement[] = [
     contest: "48th ICPC Asia East Continent Final, Shanghai",
     teamId: "2023-huawei-15-pro-max",
     award: 'Gold',
-    rank: '30th',
+    rank: '23rd',
     category: 'Regional',
   },
   {
@@ -328,7 +328,7 @@ export const achievements: Achievement[] = [
     contest: "48th ICPC Asia East Continent Final, Shanghai",
     teamId: "2023-better-rua-turtle",
     award: 'Silver',
-    rank: '69th',
+    rank: '57th',
     category: 'Regional',
   },
   {
@@ -337,7 +337,7 @@ export const achievements: Achievement[] = [
     contest: "48th ICPC Asia Jinan Regional",
     teamId: "2023-404-not-found",
     award: 'Bronze',
-    rank: '122nd',
+    rank: '115th',
     category: 'Regional',
   },
   {
@@ -346,7 +346,7 @@ export const achievements: Achievement[] = [
     contest: "48th ICPC Asia Hefei Regional",
     teamId: "2023-huawei-15-pro-max",
     award: 'Silver',
-    rank: '51st',
+    rank: '50th',
     category: 'Regional',
   },
   {
@@ -355,7 +355,7 @@ export const achievements: Achievement[] = [
     contest: "48th ICPC Asia Hefei Regional",
     teamId: "2023-better-rua-turtle",
     award: 'Bronze',
-    rank: '157th',
+    rank: '155th',
     category: 'Regional',
   },
   {
@@ -364,7 +364,7 @@ export const achievements: Achievement[] = [
     contest: "48th ICPC Asia Hefei Regional",
     teamId: "2023-404-not-found",
     award: 'Bronze',
-    rank: '159th',
+    rank: '157th',
     category: 'Regional',
   },
   {
@@ -373,7 +373,7 @@ export const achievements: Achievement[] = [
     contest: "48th ICPC Asia Hefei Regional",
     teamId: "2023-cant-enter-hw-312",
     award: 'Bronze',
-    rank: '195th',
+    rank: '194th',
     category: 'Regional',
   },
   {
@@ -392,7 +392,7 @@ export const achievements: Achievement[] = [
     contest: "48th ICPC Asia Macau Regional",
     teamId: "2023-better-rua-turtle",
     award: 'Bronze',
-    rank: '38th',
+    rank: '34th',
     category: 'Regional',
   },
   {
@@ -401,7 +401,7 @@ export const achievements: Achievement[] = [
     contest: "47th ICPC Asia East Continent Final, Shanghai",
     teamId: "2022-put-yo-d-away-waltuh",
     award: 'Bronze',
-    rank: '103rd',
+    rank: '95th',
     category: 'Regional',
   },
   {
@@ -410,7 +410,7 @@ export const achievements: Achievement[] = [
     contest: "47th ICPC Asia East Continent Final, Shanghai",
     teamId: "2022-i-am-not-in-danger-i-am-the-danger",
     award: 'Bronze',
-    rank: '146th',
+    rank: '136th',
     category: 'Regional',
   },
   {
@@ -419,7 +419,7 @@ export const achievements: Achievement[] = [
     contest: "47th ICPC Asia East Continent Final, Shanghai",
     teamId: "2022-team-name-ddl-today-again-who-didn-t-take-the-third-dose",
     award: 'Bronze',
-    rank: '166th',
+    rank: '156th',
     category: 'Regional',
   },
   {
@@ -438,7 +438,7 @@ export const achievements: Achievement[] = [
     contest: "47th ICPC Asia Hong Kong Regional",
     teamId: "2022-fake-plastic-tree",
     award: 'Silver',
-    rank: '19th',
+    rank: '17th',
     category: 'Regional',
   },
   {
@@ -447,7 +447,7 @@ export const achievements: Achievement[] = [
     contest: "47th ICPC Asia Hong Kong Regional",
     teamId: "2022-team-name-ddl-today-again-who-didn-t-take-the-third-dose",
     award: 'Silver',
-    rank: '21st',
+    rank: '19th',
     category: 'Regional',
   },
   {
@@ -465,7 +465,7 @@ export const achievements: Achievement[] = [
     contest: "47th ICPC Asia Jinan Regional",
     teamId: "2022-put-yo-d-away-waltuh",
     award: 'Silver',
-    rank: '53rd',
+    rank: '49th',
     category: 'Regional',
   },
   {
@@ -474,7 +474,7 @@ export const achievements: Achievement[] = [
     contest: "47th ICPC Asia Jinan Regional",
     teamId: "2022-team-name-ddl-today-again-who-didn-t-take-the-third-dose",
     award: 'Bronze',
-    rank: '114th',
+    rank: '108th',
     category: 'Regional',
   },
   {
@@ -502,7 +502,7 @@ export const achievements: Achievement[] = [
     contest: "46th ICPC Asia Shanghai Regional",
     teamId: "2021-gan-ronaldo",
     award: 'Gold',
-    rank: '—',
+    rank: '17th',
     category: 'Regional',
   },
   {
@@ -511,7 +511,7 @@ export const achievements: Achievement[] = [
     contest: "46th ICPC Asia Shanghai Regional",
     teamId: "2021-team-name-ddl-today",
     award: 'Gold',
-    rank: '—',
+    rank: '19th',
     category: 'Regional',
   },
   {
@@ -520,7 +520,7 @@ export const achievements: Achievement[] = [
     contest: "45th ICPC Asia Jinan Regional",
     teamId: "2020-hunyuan-xingyi-taiji-gate",
     award: 'Gold',
-    rank: '11th',
+    rank: '9th',
     category: 'Regional',
   },
   {
@@ -529,7 +529,7 @@ export const achievements: Achievement[] = [
     contest: "45th ICPC Asia Jinan Regional",
     teamId: "2020-pandite-ostia",
     award: 'Bronze',
-    rank: '205th',
+    rank: '184th',
     category: 'Regional',
   },
   {
@@ -538,7 +538,7 @@ export const achievements: Achievement[] = [
     contest: "45th ICPC Asia Nanjing Regional",
     teamId: "2020-will-cyber-college-students-fantasize-about-cloud-classroom",
     award: 'Gold',
-    rank: '8th',
+    rank: '7th',
     category: 'Regional',
   },
   {
@@ -547,7 +547,7 @@ export const achievements: Achievement[] = [
     contest: "45th ICPC Asia Nanjing Regional",
     teamId: "2020-hunyuan-xingyi-taiji-gate",
     award: 'Silver',
-    rank: '47th',
+    rank: '46th',
     category: 'Regional',
   },
   {
@@ -556,7 +556,7 @@ export const achievements: Achievement[] = [
     contest: "45th ICPC Asia Nanjing Regional",
     teamId: "2020-pandite-ostia",
     award: 'Silver',
-    rank: '94th',
+    rank: '93rd',
     category: 'Regional',
   },
   {
@@ -565,7 +565,7 @@ export const achievements: Achievement[] = [
     contest: "45th ICPC Asia Shanghai Regional",
     teamId: "2020-will-cyber-college-students-fantasize-about-cloud-classroom",
     award: 'Silver',
-    rank: '48th',
+    rank: '44th',
     category: 'Regional',
   },
   {
@@ -583,7 +583,7 @@ export const achievements: Achievement[] = [
     contest: "44th ICPC Asia Shanghai Regional",
     teamId: "2019-gmt-8",
     award: 'Silver',
-    rank: '—',
+    rank: '31st',
     category: 'Regional',
   },
   {
@@ -592,7 +592,7 @@ export const achievements: Achievement[] = [
     contest: "44th ICPC Asia Shanghai Regional",
     teamId: "2019-no-response",
     award: 'Bronze',
-    rank: '—',
+    rank: '119th',
     category: 'Regional',
   },
   {
@@ -601,7 +601,7 @@ export const achievements: Achievement[] = [
     contest: "43rd ICPC Asia East Continent Final, Xi’an",
     teamId: "2018-rising-hairline-div3-borderline",
     award: 'Gold',
-    rank: '32nd',
+    rank: '31st',
     category: 'Regional',
   },
   {
@@ -610,7 +610,7 @@ export const achievements: Achievement[] = [
     contest: "43rd ICPC Asia Nanjing Regional",
     teamId: "2018-rising-hairline-div3-borderline",
     award: 'Silver',
-    rank: '—',
+    rank: '59th',
     category: 'Regional',
   },
   {
@@ -637,7 +637,7 @@ export const achievements: Achievement[] = [
     contest: "42nd ACM-ICPC Asia East Continent League Final, Shanghai",
     teamId: "2017-aha",
     award: 'Silver',
-    rank: '26th',
+    rank: '50th',
     category: 'Regional',
   },
   {
@@ -655,7 +655,7 @@ export const achievements: Achievement[] = [
     contest: "42nd ACM-ICPC Asia Qingdao Regional",
     teamId: "2017-turtle-racer",
     award: 'Silver',
-    rank: '86th',
+    rank: '75th',
     category: 'Regional',
   },
   {
@@ -664,7 +664,7 @@ export const achievements: Achievement[] = [
     contest: "42nd ACM-ICPC Asia Qingdao Regional",
     teamId: "2017-too-young-to-ac",
     award: 'Bronze',
-    rank: '198th',
+    rank: '195th',
     category: 'Regional',
   },
   {
@@ -673,7 +673,7 @@ export const achievements: Achievement[] = [
     contest: "42nd ACM-ICPC Asia Xi’an Regional",
     teamId: "2017-aha",
     award: 'Gold',
-    rank: '—',
+    rank: '34th',
     category: 'Regional',
   },
   {
@@ -682,7 +682,7 @@ export const achievements: Achievement[] = [
     contest: "42nd ACM-ICPC Asia Xi’an Regional",
     teamId: "2017-too-young-to-ac",
     award: 'Silver',
-    rank: '—',
+    rank: '92nd',
     category: 'Regional',
   },
   {
@@ -709,7 +709,7 @@ export const achievements: Achievement[] = [
     contest: "41st ACM-ICPC Asia China Final, Shanghai",
     teamId: "2016-superhighway",
     award: 'Silver',
-    rank: '—',
+    rank: '42nd',
     category: 'Regional',
   },
   {
@@ -718,7 +718,7 @@ export const achievements: Achievement[] = [
     contest: "41st ACM-ICPC Asia China Final, Shanghai",
     teamId: "2016-acman-go",
     award: 'Bronze',
-    rank: '—',
+    rank: '123rd',
     category: 'Regional',
   },
   {
@@ -727,7 +727,7 @@ export const achievements: Achievement[] = [
     contest: "41st ACM-ICPC Asia Qingdao Regional",
     teamId: "2016-acman-go",
     award: 'Silver',
-    rank: '—',
+    rank: '39th',
     category: 'Regional',
   },
   {
@@ -736,7 +736,7 @@ export const achievements: Achievement[] = [
     contest: "41st ACM-ICPC Asia Hong Kong Regional",
     teamId: "2016-superhighway",
     award: 'Silver',
-    rank: '7th',
+    rank: '6th',
     category: 'Regional',
   },
   {
@@ -745,7 +745,7 @@ export const achievements: Achievement[] = [
     contest: "41st ACM-ICPC Asia Dalian Regional",
     teamId: "2016-superhighway",
     award: 'Silver',
-    rank: '63rd',
+    rank: '60th',
     category: 'Regional',
   },
   {
@@ -763,7 +763,7 @@ export const achievements: Achievement[] = [
     contest: "39th ACM-ICPC Asia Guangzhou Regional",
     teamId: "2014-big-boss",
     award: 'Silver',
-    rank: '47th',
+    rank: '46th',
     category: 'Regional',
   },
   {
@@ -772,7 +772,7 @@ export const achievements: Achievement[] = [
     contest: "39th ACM-ICPC Asia Guangzhou Regional",
     teamId: "2014-it-genius",
     award: 'Bronze',
-    rank: '94th',
+    rank: '92nd',
     category: 'Regional',
   },
   {
