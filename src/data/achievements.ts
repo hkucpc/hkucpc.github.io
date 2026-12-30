@@ -480,7 +480,7 @@ export const achievements: Achievement[] = [
   {
     year: 2022,
     date: "2022-11-27",
-    contest: "CCPC Ladies Contest",
+    contest: "CCPC for Girls",
     teamId: "2022-bu-yao-zhi-wang-wo-men",
     award: 'Bronze',
     rank: '116th',
