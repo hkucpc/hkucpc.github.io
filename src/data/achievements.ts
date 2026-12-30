@@ -143,7 +143,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: 2025,
-    date: "2025-12-21",
+    date: "2026-02-02",
     contest: "50th ICPC Asia East Continent Final, Hangzhou",
     teamId: "2025-hot-kpop-union",
     award: 'Silver',
@@ -152,7 +152,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: 2025,
-    date: "2025-12-14",
+    date: "2025-11-30",
     contest: "50th ICPC Asia Hong Kong Regional",
     teamId: "2025-hot-kpop-union",
     award: 'Gold',
@@ -161,7 +161,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: 2025,
-    date: "2025-12-14",
+    date: "2025-11-30",
     contest: "50th ICPC Asia Hong Kong Regional",
     teamId: "2025-team-name-ddl-today",
     award: 'Silver',
@@ -170,7 +170,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: 2025,
-    date: "2025-11-22",
+    date: "2025-11-23",
     contest: "50th ICPC Asia Shanghai Regional",
     teamId: "2025-waiguoren",
     award: 'Bronze',
@@ -179,7 +179,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: 2025,
-    date: "2025-11-02",
+    date: "2025-11-09",
     contest: "50th ICPC Asia Nanjing Regional",
     teamId: "2025-waiguoren",
     award: 'Silver',
@@ -188,7 +188,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: 2025,
-    date: "2025-11-02",
+    date: "2025-11-09",
     contest: "50th ICPC Asia Nanjing Regional",
     teamId: "2025-team-name-ddl-today",
     award: 'Bronze',
@@ -233,7 +233,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: 2024,
-    date: "2024-12-27",
+    date: "2024-12-28",
     contest: "49th ICPC Asia East Continent Final, Xi’an",
     teamId: "2024-hot-kpop-union",
     award: 'Bronze',
@@ -242,7 +242,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: 2024,
-    date: "2024-12-27",
+    date: "2024-12-28",
     contest: "49th ICPC Asia East Continent Final, Xi’an",
     teamId: "2024-gojo-teacher",
     award: 'Bronze',
@@ -251,7 +251,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: 2024,
-    date: "2024-12-21",
+    date: "2024-12-22",
     contest: "49th ICPC Asia Hong Kong Regional",
     teamId: "2024-hot-kpop-union",
     award: 'Gold',
@@ -260,7 +260,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: 2024,
-    date: "2024-12-21",
+    date: "2024-12-22",
     contest: "49th ICPC Asia Hong Kong Regional",
     teamId: "2024-team-name-ddl-today",
     award: 'Silver',
@@ -315,7 +315,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: 2023,
-    date: "2024-01-14",
+    date: "2024-01-13",
     contest: "48th ICPC Asia East Continent Final, Shanghai",
     teamId: "2023-huawei-15-pro-max",
     award: 'Gold',
@@ -324,7 +324,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: 2023,
-    date: "2024-01-14",
+    date: "2024-01-13",
     contest: "48th ICPC Asia East Continent Final, Shanghai",
     teamId: "2023-better-rua-turtle",
     award: 'Silver',
@@ -397,7 +397,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: 2022,
-    date: "2023-03-26",
+    date: "2023-03-25",
     contest: "47th ICPC Asia East Continent Final, Shanghai",
     teamId: "2022-put-yo-d-away-waltuh",
     award: 'Bronze',
@@ -406,7 +406,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: 2022,
-    date: "2023-03-26",
+    date: "2023-03-25",
     contest: "47th ICPC Asia East Continent Final, Shanghai",
     teamId: "2022-i-am-not-in-danger-i-am-the-danger",
     award: 'Bronze',
@@ -415,7 +415,7 @@ export const achievements: Achievement[] = [
   },
   {
     year: 2022,
-    date: "2023-03-26",
+    date: "2023-03-25",
     contest: "47th ICPC Asia East Continent Final, Shanghai",
     teamId: "2022-team-name-ddl-today-again-who-didn-t-take-the-third-dose",
     award: 'Bronze',
