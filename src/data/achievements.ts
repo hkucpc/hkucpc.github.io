@@ -478,6 +478,15 @@ export const achievements: Achievement[] = [
     category: 'Regional',
   },
   {
+    year: 2022,
+    date: "2022-11-27",
+    contest: "CCPC Ladies Contest",
+    teamId: "2022-bu-yao-zhi-wang-wo-men",
+    award: 'Bronze',
+    rank: '116th',
+    category: 'CCPC',
+  },
+  {
     year: 2021,
     date: "2022-06-26",
     contest: "ACM-HK Programming Contest",

@@ -478,6 +478,19 @@ export const teamSeasons: Team[] = [
     honors: [],
   },
   {
+    id: "2022-bu-yao-zhi-wang-wo-men",
+    season: "2022",
+    name: "不要指望我们",
+    members: [
+      "meitong-liu",
+      "nuanyu-cao",
+      "han-li",
+    ],
+    honors: [
+      "Bronze Medal in 2022 CCPC Ladies Contest",
+    ],
+  },
+  {
     id: "2021-team-name-ddl-today",
     season: "2021",
     name: "Team name ddl today",
