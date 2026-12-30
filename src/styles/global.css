@@ -1007,21 +1007,22 @@ time {
 }
 
 .result-team a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.75rem;
-  margin-block: -0.25rem;
+  display: inline;
+  padding-block: 0.3rem;
+  margin-block: -0.3rem;
   color: var(--ink-soft);
-  border-bottom: 1px solid var(--line-strong);
-  text-underline-offset: 0.2em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--line-strong);
   transition:
     color 0.15s ease,
-    border-color 0.15s ease;
+    text-decoration-color 0.15s ease;
 }
 
 .result-team a:hover {
-  border-bottom-color: var(--green);
   color: var(--green);
+  text-decoration-color: var(--green);
 }
 
 .result-award {
