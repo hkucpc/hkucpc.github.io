@@ -85,6 +85,13 @@ export const posts: Post[] = [
       '## Back in the CCPC',
       'The result marks HKU’s first CCPC appearance since the 2018–19 season, when GMT+7 won gold and finished 5th at the CCPC Final in Shenzhen. After several years away from the series, HKU squads are competing in the CCPC again.',
     ],
+    photos: [
+      {
+        src: '/news/ccpc-jingzhou-2026-01.webp',
+        alt: 'HKU teams and supporters in front of the 12th China Collegiate Programming Contest Jingzhou banner',
+        caption: 'HKU at the 12th CCPC Jingzhou.',
+      },
+    ],
   },
   {
     slug: 'nanjing-regional-2026',
