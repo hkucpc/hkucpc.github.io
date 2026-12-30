@@ -46,6 +46,13 @@ export const posts: Post[] = [
       '[sysmss_hku](/people/2026-sysmss-hku/) finished 133rd for bronze.',
       'The result adds to a season of medals across Xi’an, Chengdu, Nanjing, Jingzhou and Shanghai.',
     ],
+    photos: [
+      {
+        src: '/news/nanchang-regional-2026-01.webp',
+        alt: 'HKU team sysmss_hku holding their team board in front of the 51st ICPC Asia Nanchang Regional Contest banner',
+        caption: 'sysmss_hku at the 51st ICPC Asia Nanchang Regional.',
+      },
+    ],
   },
   {
     slug: 'shanghai-regional-2026',
