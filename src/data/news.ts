@@ -46,6 +46,13 @@ export const posts: Post[] = [
       '[sysmss_hku](/people/2026-sysmss-hku/) finished 133rd for bronze.',
       'The result adds to a season of medals across Xi’an, Chengdu, Nanjing, Jingzhou and Shanghai.',
     ],
+    photos: [
+      {
+        src: '/news/nanchang-regional-2026-01.webp',
+        alt: 'HKU team sysmss_hku holding their team board in front of the 51st ICPC Asia Nanchang Regional Contest banner',
+        caption: 'sysmss_hku at the 51st ICPC Asia Nanchang Regional.',
+      },
+    ],
   },
   {
     slug: 'shanghai-regional-2026',
@@ -78,6 +85,13 @@ export const posts: Post[] = [
       '## Back in the CCPC',
       'The result marks HKU’s first CCPC appearance since the 2018–19 season, when GMT+7 won gold and finished 5th at the CCPC Final in Shenzhen. After several years away from the series, HKU squads are competing in the CCPC again.',
     ],
+    photos: [
+      {
+        src: '/news/ccpc-jingzhou-2026-01.webp',
+        alt: 'HKU teams in front of the 12th China Collegiate Programming Contest Jingzhou banner',
+        caption: 'HKU at the 12th CCPC Jingzhou.',
+      },
+    ],
   },
   {
     slug: 'nanjing-regional-2026',
@@ -92,6 +106,13 @@ export const posts: Post[] = [
       'HKU added two medals at the 51st ICPC Asia Nanjing Regional on 7–8 November. The contest was hosted by Nanjing University of Aeronautics and Astronautics.',
       '[A wine still dominates the tomb](/people/2026-a-wine-still-dominates-the-tomb/) finished 63rd for silver, while [WeShowSpeed](/people/2026-weshowspeed/) took bronze in 190th.',
       'The results follow the season’s Chengdu and Xi’an regionals, where HKU won six medals across the two contests.',
+    ],
+    photos: [
+      {
+        src: '/news/nanjing-regional-2026-01.webp',
+        alt: 'HKU teams in front of the 51st ICPC Asia Nanjing Regional Contest banner',
+        caption: 'HKU at the 51st ICPC Asia Nanjing Regional.',
+      },
     ],
   },
   {
@@ -146,6 +167,13 @@ export const posts: Post[] = [
       'HKU opened its 2026–27 regional campaign with three medals at the 51st ICPC Asia Xi’an Regional on 17–18 October. The contest was hosted by Northwestern Polytechnical University.',
       '[Team name ddl today](/people/2026-team-name-ddl-today/) finished 90th for silver, [sysmss_hku](/people/2026-sysmss-hku/) took bronze in 155th, and [WeShowSpeed](/people/2026-weshowspeed/) took bronze in 161st.',
       'The result gives HKU one silver and two bronze medals from the first regional weekend of the season.',
+    ],
+    photos: [
+      {
+        src: '/news/xian-regional-2026-01.webp',
+        alt: 'HKU teams in front of the 2026 ICPC Asia Xi’an Regional Contest banner',
+        caption: 'HKU at the 51st ICPC Asia Xi’an Regional.',
+      },
     ],
   },
   {
