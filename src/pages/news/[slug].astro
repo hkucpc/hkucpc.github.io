@@ -43,7 +43,7 @@ const renderInline = (text: string) =>
         <div class="article-head-grid">
           <div class="article-meta">
             <time class="mono" datetime={post.date}>{post.displayDate}</time>
-            <span class="mono">HKU CPC</span>
+            <span class="mono">{post.author}</span>
           </div>
           <div class="article-heading">
             <h1 class="article-title">{post.title}</h1>
@@ -69,11 +69,11 @@ const renderInline = (text: string) =>
             ))}
           </div>
         )}
-        <p class="article-aside-note">
-          {post.archive
-            ? 'First published on the previous HKU CPC site.'
-            : 'Written by the HKU Competitive Programming Community.'}
-        </p>
+        {post.author === 'HKU CPC' && (
+          <p class="article-aside-note">
+            Written by the HKU Competitive Programming Community.
+          </p>
+        )}
       </aside>
 
       <div class="prose">
