@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NewsCard from '../../components/NewsCard.astro';
+import PhotoLightbox from '../../components/PhotoLightbox.astro';
 import type { Post } from '../../data/news';
 import { posts } from '../../data/news';
 import { getContestsByNewsSlug } from '../../data/contests';
@@ -91,7 +92,16 @@ const renderInline = (text: string) =>
           <div class="article-gallery">
             {post.photos.map((photo) => (
               <figure class="article-photo">
-                <img src={href(photo.src)} alt={photo.alt} loading="lazy" decoding="async" />
+                <a
+                  class="article-photo-open"
+                  href={href(photo.src)}
+                  data-lightbox-open
+                  data-lightbox-caption={photo.caption ?? ''}
+                  aria-haspopup="dialog"
+                >
+                  <img src={href(photo.src)} alt={photo.alt} loading="lazy" decoding="async" />
+                  <span class="article-photo-hint mono" aria-hidden="true">Enlarge</span>
+                </a>
                 {photo.caption && <figcaption>{photo.caption}</figcaption>}
               </figure>
             ))}
@@ -132,4 +142,6 @@ const renderInline = (text: string) =>
       </div>
     </div>
   </section>
+
+  {post.photos && post.photos.length > 0 && <PhotoLightbox />}
 </BaseLayout>
