@@ -604,7 +604,7 @@ export const posts: Post[] = [
     photos: [
       {
         src: '/news/regional-contests-2012-01.webp',
-        alt: 'HKU teams gathered outside the contest venue in Hanoi',
+        alt: 'HKU teams and supporters gathered outside the contest venue in Hanoi',
         caption: 'HKU teams in Hanoi.',
       },
       {
