@@ -86,7 +86,7 @@ export const posts: Post[] = [
       '[Beginner Sophomore Team 0](/people/2026-beginner-sophomore-team-0/) finished 55th for silver, while [RIA](/people/2026-ria/) took bronze in 178th.',
       'HKU CPC thanks the Foreign Affairs Office of Jingzhou Municipal People’s Government for its warm reception and support.',
       '## Back in the CCPC',
-      'The result marks HKU’s first appearance in the main CCPC series since the 2018–19 season, with a separate entry in the 2022 CCPC for Girls in the meantime. After several years away from the main series, HKU squads are competing in the CCPC again.',
+      'The result marks HKU’s first appearance in the main CCPC series since the 2018–19 season, with a separate entry in the 8th CCPC for Girls in the meantime. After several years away from the main series, HKU squads are competing in the CCPC again.',
     ],
     photos: [
       {

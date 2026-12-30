@@ -487,7 +487,7 @@ export const teamSeasons: Team[] = [
       "han-li",
     ],
     honors: [
-      "Bronze Medal in CCPC for Girls",
+      "Bronze Medal in 8th CCPC for Girls",
     ],
   },
   {
