@@ -93,6 +93,13 @@ export const posts: Post[] = [
       '[A wine still dominates the tomb](/people/2026-a-wine-still-dominates-the-tomb/) finished 63rd for silver, while [WeShowSpeed](/people/2026-weshowspeed/) took bronze in 190th.',
       'The results follow the season’s Chengdu and Xi’an regionals, where HKU won six medals across the two contests.',
     ],
+    photos: [
+      {
+        src: '/news/nanjing-regional-2026-01.webp',
+        alt: 'HKU teams and supporters in front of the 51st ICPC Asia Nanjing Regional Contest banner',
+        caption: 'HKU at the 51st ICPC Asia Nanjing Regional.',
+      },
+    ],
   },
   {
     slug: 'new-website-2026',
