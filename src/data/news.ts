@@ -88,7 +88,7 @@ export const posts: Post[] = [
     photos: [
       {
         src: '/news/ccpc-jingzhou-2026-01.webp',
-        alt: 'HKU teams and supporters in front of the 12th China Collegiate Programming Contest Jingzhou banner',
+        alt: 'HKU teams in front of the 12th China Collegiate Programming Contest Jingzhou banner',
         caption: 'HKU at the 12th CCPC Jingzhou.',
       },
     ],
@@ -110,7 +110,7 @@ export const posts: Post[] = [
     photos: [
       {
         src: '/news/nanjing-regional-2026-01.webp',
-        alt: 'HKU teams and supporters in front of the 51st ICPC Asia Nanjing Regional Contest banner',
+        alt: 'HKU teams in front of the 51st ICPC Asia Nanjing Regional Contest banner',
         caption: 'HKU at the 51st ICPC Asia Nanjing Regional.',
       },
     ],
@@ -171,7 +171,7 @@ export const posts: Post[] = [
     photos: [
       {
         src: '/news/xian-regional-2026-01.webp',
-        alt: 'HKU teams and supporters in front of the 2026 ICPC Asia Xi’an Regional Contest banner',
+        alt: 'HKU teams in front of the 2026 ICPC Asia Xi’an Regional Contest banner',
         caption: 'HKU at the 51st ICPC Asia Xi’an Regional.',
       },
     ],
@@ -604,7 +604,7 @@ export const posts: Post[] = [
     photos: [
       {
         src: '/news/regional-contests-2012-01.webp',
-        alt: 'HKU teams and supporters gathered outside the contest venue in Hanoi',
+        alt: 'HKU teams gathered outside the contest venue in Hanoi',
         caption: 'HKU teams in Hanoi.',
       },
       {
