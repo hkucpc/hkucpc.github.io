@@ -23,8 +23,8 @@ export interface Post {
   tags: NewsTag[];
   excerpt: string;
   featured?: boolean;
-  /** Older updates carried over from the previous site's news archive. */
-  archive?: boolean;
+  /** Author credited on the article, e.g. "HKU CPC" or "HKU Provincists". */
+  author: string;
   host?: string;
   links?: { label: string; href: string }[];
   body: string[];
@@ -38,6 +38,7 @@ export const posts: Post[] = [
     title: 'sysmss_hku takes bronze in Nanchang',
     date: '2026-12-20',
     displayDate: '20 Dec 2026',
+    author: 'HKU CPC',
     tags: ['Competition', 'Regional'],
     excerpt:
       'sysmss_hku finishes 133rd for bronze at the 51st ICPC Asia Nanchang Regional.',
@@ -60,6 +61,7 @@ export const posts: Post[] = [
     title: 'Hot Kpop Union takes silver in Shanghai',
     date: '2026-12-06',
     displayDate: '6 Dec 2026',
+    author: 'HKU CPC',
     tags: ['Competition', 'Regional'],
     excerpt:
       'Hot Kpop Union finishes 42nd for silver at the 51st ICPC Asia Shanghai Regional.',
@@ -75,6 +77,7 @@ export const posts: Post[] = [
     title: 'HKU returns to CCPC with silver and bronze in Jingzhou',
     date: '2026-11-15',
     displayDate: '15 Nov 2026',
+    author: 'HKU CPC',
     tags: ['Competition', 'CCPC'],
     excerpt:
       'Beginner Sophomore Team 0 wins silver and RIA takes bronze at the 12th CCPC Jingzhou, marking HKU’s return to the CCPC series.',
@@ -99,6 +102,7 @@ export const posts: Post[] = [
     title: 'HKU takes silver and bronze in Nanjing',
     date: '2026-11-08',
     displayDate: '8 Nov 2026',
+    author: 'HKU CPC',
     tags: ['Competition', 'Regional'],
     excerpt:
       'A wine still dominates the tomb wins silver and WeShowSpeed takes bronze at the 51st ICPC Asia Nanjing Regional.',
@@ -120,6 +124,7 @@ export const posts: Post[] = [
     title: 'The new HKU CPC website is live',
     date: '2026-11-01',
     displayDate: '1 Nov 2026',
+    author: 'HKU CPC',
     tags: ['Announcement', 'Community'],
     featured: true,
     excerpt:
@@ -145,6 +150,7 @@ export const posts: Post[] = [
     title: 'HKU adds three medals in Chengdu',
     date: '2026-10-25',
     displayDate: '25 Oct 2026',
+    author: 'HKU CPC',
     tags: ['Competition', 'Regional'],
     excerpt:
       'Team name ddl today and Hot Kpop Union take silver, while A wine still dominates the tomb earns bronze at the 51st ICPC Asia Chengdu Regional.',
@@ -160,6 +166,7 @@ export const posts: Post[] = [
     title: 'HKU takes three medals in Xi’an',
     date: '2026-10-18',
     displayDate: '18 Oct 2026',
+    author: 'HKU CPC',
     tags: ['Competition', 'Regional'],
     excerpt:
       'Team name ddl today wins silver, with sysmss_hku and WeShowSpeed taking bronze at the 51st ICPC Asia Xi’an Regional.',
@@ -181,8 +188,8 @@ export const posts: Post[] = [
     title: 'Team name ddl today takes third at the ACM-HK Programming Contest 2026',
     date: '2026-06-14',
     displayDate: '14 Jun 2026',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Local'],
-    archive: true,
     excerpt:
       'Team name ddl today finished 3rd at the ACM-HK Programming Contest 2026.',
     body: [
@@ -201,8 +208,8 @@ export const posts: Post[] = [
     title: 'HKU teams win six medals across the 2025–26 regionals',
     date: '2026-02-10',
     displayDate: '10 Feb 2026',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Regional'],
-    archive: true,
     excerpt:
       'The regional season closed with one gold, three silver and two bronze medals for HKU.',
     body: [
@@ -226,8 +233,8 @@ export const posts: Post[] = [
     title: 'Hot Kpop Union finishes 40th at the 49th ICPC World Finals',
     date: '2025-09-07',
     displayDate: '7 Sep 2025',
+    author: 'HKU Provincists',
     tags: ['Competition', 'World Finals'],
-    archive: true,
     excerpt:
       'HKU competed at the 49th ICPC World Finals in Baku, Azerbaijan, finishing 40th.',
     body: [
@@ -252,8 +259,8 @@ export const posts: Post[] = [
     title: 'Hot Kpop Union wins the ACM-HK Programming Contest 2025',
     date: '2025-06-07',
     displayDate: '7 Jun 2025',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Local'],
-    archive: true,
     excerpt: 'Hot Kpop Union took the championship at the ACM-HK Programming Contest 2025.',
     body: [
       'A big thumbs up to HKU team “Hot Kpop Union” for winning the championship at the ACM-HK Programming Contest 2025!',
@@ -265,8 +272,8 @@ export const posts: Post[] = [
     title: 'Four HKU teams win eight medals across the 2024–25 regionals',
     date: '2024-12-31',
     displayDate: '31 Dec 2024',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Regional'],
-    archive: true,
     excerpt:
       'HKU closed the 2024–25 regional season with two gold, one silver and five bronze medals, and Hot Kpop Union advanced to the 49th World Finals.',
     body: [
@@ -291,8 +298,8 @@ export const posts: Post[] = [
     title: 'Cargo, Run! takes third place at the ACM-HK Programming Contest 2024',
     date: '2024-06-08',
     displayDate: '8 Jun 2024',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Local'],
-    archive: true,
     host: 'The Hong Kong Polytechnic University',
     excerpt:
       'Team Cargo, Run! won the 3rd Place Team Award at the ACM-HK Programming Contest 2024 at PolyU.',
@@ -317,8 +324,8 @@ export const posts: Post[] = [
     title: 'HKU finishes 36th at the 47th ICPC World Finals',
     date: '2024-04-20',
     displayDate: '20 Apr 2024',
+    author: 'HKU Provincists',
     tags: ['Competition', 'World Finals'],
-    archive: true,
     excerpt:
       'Team I am not in danger. I am the danger. finished 36th at the 47th ICPC World Finals in Luxor, Egypt.',
     body: [
@@ -343,8 +350,8 @@ export const posts: Post[] = [
     title: 'HKU teams win nine medals across the 2023–24 regionals',
     date: '2024-01-15',
     displayDate: '15 Jan 2024',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Regional'],
-    archive: true,
     excerpt:
       'The 2023–24 regional season brought an outstanding local team award, two gold, two silver and five bronze medals.',
     body: [
@@ -368,8 +375,8 @@ export const posts: Post[] = [
     title: 'The Sorting Hat says we belong to Azkaban defends first runner-up at ACM-HK 2022',
     date: '2022-06-26',
     displayDate: '26 Jun 2022',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Local'],
-    archive: true,
     host: 'The Chinese University of Hong Kong',
     excerpt:
       'The team solved 4 of 7 problems at the ACM-HK Programming Contest 2022 at CUHK, again taking first runner-up.',
@@ -401,8 +408,8 @@ export const posts: Post[] = [
     title: '^^rising hairline^^ wins gold at the 2018 East Continent Final',
     date: '2018-12-19',
     displayDate: '19 Dec 2018',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Regional'],
-    archive: true,
     excerpt: 'The team solved 5 of 12 problems to rank 32nd among 382 teams in Xi’an.',
     body: [
       'Team “^^rising hairline^^” won a gold medal at the ACM-ICPC Asia East Continent Final on 16 December by solving 5 problems out of 12. They ranked 32nd among 382 teams.',
@@ -421,8 +428,8 @@ export const posts: Post[] = [
     title: 'GMT+7 wins gold at the 2018 CCPC Final in Shenzhen',
     date: '2018-11-28',
     displayDate: '28 Nov 2018',
+    author: 'HKU Provincists',
     tags: ['Competition', 'CCPC'],
-    archive: true,
     excerpt:
       'In HKU’s first CCPC appearance, GMT+7 solved 7 of 12 problems, ranked 5th among 114 teams and won gold.',
     body: [
@@ -443,8 +450,8 @@ export const posts: Post[] = [
     title: '^^rising hairline^^ takes silver in Nanjing',
     date: '2018-10-17',
     displayDate: '17 Oct 2018',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Regional'],
-    archive: true,
     excerpt: 'The team solved 5 of 13 problems for a silver medal at the 43rd ICPC Asia Nanjing Regional.',
     body: [
       'Team “^^rising hairline^^” solved 5 out of 13 challenging problems and won a silver medal at the ACM-ICPC Asia Nanjing Regional Contest on 14 October. Great job!',
@@ -462,8 +469,8 @@ export const posts: Post[] = [
     title: '--Div3 Borderline-- defends first runner-up at ACM-HK 2018',
     date: '2018-07-09',
     displayDate: '9 Jul 2018',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Local'],
-    archive: true,
     host: 'City University of Hong Kong',
     excerpt:
       'The team solved 6 of 7 problems at the ACM-HK Programming Contest 2018 at City University of Hong Kong.',
@@ -489,8 +496,8 @@ export const posts: Post[] = [
     title: 'Aha! takes silver at the 2017 East Continent League Final',
     date: '2017-12-25',
     displayDate: '25 Dec 2017',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Regional'],
-    archive: true,
     excerpt: 'Aha! solved 8 of 13 problems at the Shanghai final to win a silver medal.',
     body: [
       'At the East Continent League Final held by Shanghai University in Shanghai on 17 December, team “Aha!” solved 8 problems out of 13, winning a silver medal. Congratulations!',
@@ -509,8 +516,8 @@ export const posts: Post[] = [
     title: 'Aha! wins silver at the 2017 Hong Kong Regional',
     date: '2017-12-03',
     displayDate: '3 Dec 2017',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Regional'],
-    archive: true,
     excerpt: 'Hosted by PolyU, the team solved 9 of 11 problems for a silver medal.',
     body: [
       'At the Hong Kong Regional Contest held by PolyU, team “Aha!” solved 9 problems out of 11, winning a silver medal. Congratulations!',
@@ -533,8 +540,8 @@ export const posts: Post[] = [
     title: 'Aha!, Too young to AC and Turtle Racer medal across the 2017 regionals',
     date: '2017-11-17',
     displayDate: '17 Nov 2017',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Regional'],
-    archive: true,
     excerpt:
       'HKU teams won gold in Xi’an, silver in Xi’an and Qingdao, and bronze in Qingdao.',
     body: [
@@ -568,8 +575,8 @@ export const posts: Post[] = [
     title: 'BIG BOSS defends the Hong Kong local title',
     date: '2015-06-30',
     displayDate: '30 Jun 2015',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Local'],
-    archive: true,
     excerpt:
       'BIG BOSS defended the championship at the local contest, with HKU Beta and Bombers also performing well.',
     body: [
@@ -582,8 +589,8 @@ export const posts: Post[] = [
     title: 'BIG BOSS wins the Hong Kong local contest',
     date: '2014-06-30',
     displayDate: '30 Jun 2014',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Local'],
-    archive: true,
     excerpt: 'BIG BOSS won the local contest, with IT Genius and Godzilla also performing well.',
     body: [
       'HKU teams performed excellently at the Hong Kong local contest. Team BIG BOSS won the championship, and IT Genius and Godzilla also performed well. Congratulations to them!',
@@ -594,8 +601,8 @@ export const posts: Post[] = [
     title: 'GMT wins Hanoi and Azureus finishes fourth in Jakarta',
     date: '2012-12-03',
     displayDate: '3 Dec 2012',
+    author: 'HKU Provincists',
     tags: ['Competition', 'Regional'],
-    archive: true,
     excerpt:
       'At the 2012 ACM-ICPC Asia regionals, GMT won the Hanoi site, IT Genius finished 3rd, and Azureus came 4th in Jakarta.',
     body: [

@@ -156,8 +156,9 @@ for (const post of posts) {
     fail(`News "${post.slug}": invalid date "${post.date}"`);
   }
   if (!post.displayDate.trim()) fail(`News "${post.slug}": empty displayDate`);
+  if (!post.author.trim()) fail(`News "${post.slug}": empty author`);
   if (post.tags.length === 0) fail(`News "${post.slug}": no tags`);
-  if (post.tags.includes('Competition') && !post.host && !post.archive) {
+  if (post.tags.includes('Competition') && !post.host && post.author === 'HKU CPC') {
     fail(`News "${post.slug}": competition post is missing host`);
   }
   if (post.body.length === 0) fail(`News "${post.slug}": empty body`);
