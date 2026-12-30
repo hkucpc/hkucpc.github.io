@@ -80,13 +80,13 @@ export const posts: Post[] = [
     author: 'HKU CPC',
     tags: ['Competition', 'CCPC'],
     excerpt:
-      'Beginner Sophomore Team 0 wins silver and RIA takes bronze at the 12th CCPC Jingzhou, marking HKU’s return to the CCPC series.',
+      'Beginner Sophomore Team 0 wins silver and RIA takes bronze at the 12th CCPC Jingzhou, marking HKU’s return to the main CCPC series.',
     body: [
       'HKU returned to the China Collegiate Programming Contest at the 12th CCPC Jingzhou on 14–15 November, hosted by Yangtze University and Wuhan University, earning one silver and one bronze medal.',
       '[Beginner Sophomore Team 0](/people/2026-beginner-sophomore-team-0/) finished 55th for silver, while [RIA](/people/2026-ria/) took bronze in 178th.',
       'HKU CPC thanks the Foreign Affairs Office of Jingzhou Municipal People’s Government for its warm reception and support.',
       '## Back in the CCPC',
-      'The result marks HKU’s first CCPC appearance since the 2018–19 season, when GMT+7 won gold and finished 5th at the CCPC Final in Shenzhen. After several years away from the series, HKU squads are competing in the CCPC again.',
+      'The result marks HKU’s first appearance in the main CCPC series since the 2018–19 season, when GMT+7 won gold and finished 5th at the CCPC Final in Shenzhen. HKU also entered the 2022 CCPC for Girls, where [不要指望我们](/people/2022-bu-yao-zhi-wang-wo-men/) won bronze in 116th. After several years away from the main series, HKU squads are competing in the CCPC again.',
     ],
     photos: [
       {
