@@ -1179,6 +1179,6 @@ export const worldFinals = achievements.filter(
 
 export const achievementStats = [
   { value: '10', label: 'ICPC World Finals appearances', note: '2001 — 2025' },
-  { value: '73', label: 'ICPC & CCPC medals', note: '2001 — 2026' },
+  { value: '74', label: 'ICPC & CCPC medals', note: '2001 — 2026' },
   { value: '37', label: 'Seasons on record', note: 'Since 1990' },
 ];
