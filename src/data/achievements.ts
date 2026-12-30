@@ -478,6 +478,15 @@ export const achievements: Achievement[] = [
     category: 'Regional',
   },
   {
+    year: 2022,
+    date: "2022-11-27",
+    contest: "8th CCPC for Girls",
+    teamId: "2022-bu-yao-zhi-wang-wo-men",
+    award: 'Bronze',
+    rank: '116th',
+    category: 'CCPC',
+  },
+  {
     year: 2021,
     date: "2022-06-26",
     contest: "ACM-HK Programming Contest",
@@ -1170,6 +1179,6 @@ export const worldFinals = achievements.filter(
 
 export const achievementStats = [
   { value: '10', label: 'ICPC World Finals appearances', note: '2001 — 2025' },
-  { value: '73', label: 'ICPC & CCPC medals', note: '2001 — 2026' },
+  { value: '74', label: 'ICPC & CCPC medals', note: '2001 — 2026' },
   { value: '37', label: 'Seasons on record', note: 'Since 1990' },
 ];
