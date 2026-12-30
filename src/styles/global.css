@@ -2298,6 +2298,7 @@ body.lightbox-open {
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;
+  margin-left: auto;
   padding: 0 0.25rem;
   border: 0;
   background: transparent;
