@@ -147,6 +147,13 @@ export const posts: Post[] = [
       '[Team name ddl today](/people/2026-team-name-ddl-today/) finished 90th for silver, [sysmss_hku](/people/2026-sysmss-hku/) took bronze in 155th, and [WeShowSpeed](/people/2026-weshowspeed/) took bronze in 161st.',
       'The result gives HKU one silver and two bronze medals from the first regional weekend of the season.',
     ],
+    photos: [
+      {
+        src: '/news/xian-regional-2026-01.webp',
+        alt: 'HKU teams and supporters in front of the 2026 ICPC Asia Xi’an Regional Contest banner',
+        caption: 'HKU at the 51st ICPC Asia Xi’an Regional.',
+      },
+    ],
   },
   {
     slug: 'acm-hk-2026',
